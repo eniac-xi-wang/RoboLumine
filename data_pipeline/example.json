@@ -1,0 +1,10 @@
+[
+  {"key":"offline-drawer","offline":"drawer","seed":0},
+  {"key":"offline-milk","offline":"milk","seed":4},
+  {"key":"drop-cheese","task":"libero_goal_t6","seed":0,"recovery":true},
+  {"key":"gain-milk","task":"libero_object_t7","seed":1,"gain":[1.25,1.25,1.25,1,1,1]},
+  {"key":"drawer","task":"libero_goal_t0","seed":0},
+  {"key":"view-drawer","task":"libero_goal_t0","seed":1,"view":"plus"},
+  {"key":"jump-stove","task":"libero_goal_t7","seed":1,"view":"jump"},
+  {"key":"negative-drawer","task":"libero_goal_t0","seed":1,"view":"minus"}
+]

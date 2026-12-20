@@ -1,0 +1,15 @@
+# Source snapshots, curation, and training proportions. No evaluation files are read.
+root: ${TOOLARM_SHARED}/datasets/toolarm-vqa-v1
+mirrors: [https://hf-mirror.com, https://huggingface.co]
+sources:
+  sat: {repo: allenai/Molmo2-ER-SAT, revision: 421ec9e9001555a29e0b0fd0f1df5d1807ae71dc}
+  refcocog: {repo: jxu124/refcocog, revision: 55319436ad54b9480cefda6b9d64397de92456dd}
+  vqa2: {repo: lmms-lab/VQAv2, revision: 32665d35052eb4a6d4414851c3c829a72754915a}
+seed: 1216
+image_tokens: [64, 256]
+min_votes: 9
+input_fraction: 0.10
+input_mix: {refcocog: 0.40, sat: 0.40, vqa2: 0.20}
+loss_mix: {refcocog: 0.40, sat: 0.40, vqa2: 0.20}
+holdout: 0.02
+max_per_view: {refcocog: 3, sat: 5, vqa2: 2}

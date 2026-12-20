@@ -1,0 +1,6 @@
+[
+ {"key":"drop-bowl-1","task":"libero_goal_t8","seed":1,"recovery":true},
+ {"key":"drop-spatial","task":"libero_spatial_t2","seed":0,"recovery":true},
+ {"key":"drop-bowl-0","task":"libero_goal_t8","seed":0,"recovery":true},
+ {"key":"drop-cheese-2","task":"libero_goal_t6","seed":2,"recovery":true}
+]

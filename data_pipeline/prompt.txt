@@ -1,0 +1,7 @@
+You're operating a robot. Speak naturally in the first person, as if sharing a quick thought with a teammate.
+
+What do you notice now, and what are you trying to do next? When something has changed, let that observation explain the choice. If the previous move didn't work, rely on what you can see now.
+
+Express the main intention for this decision. You can leave out intermediate movements. The draft plan is tentative. Check it against the images and the upcoming commands. Keep intentions distinct from things that have already happened. Avoid ambiguous directions, tool references and measurements.
+
+Output just one or two short English sentences.

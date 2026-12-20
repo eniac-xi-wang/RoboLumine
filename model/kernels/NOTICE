@@ -1,0 +1,9 @@
+Lumine 2, LumineResearch
+https://github.com/LumineResearch/Lumine2/tree/5c02a7786ae020e8b7accbd8303d0adf32a446bd/server/sash/kernels
+Licensed under the Apache License, Version 2.0. See LICENSE in this directory.
+
+causal_conv1d_triton.py is the upstream convolution implementation.
+gdn_t4.py removes the upstream runtime configuration and defaults to BV=16.
+gates.py contains the two BF16 gates and their wrappers extracted from kernels.py.
+gdn_one.py specializes gdn_t4.py for a single committed Think token.
+It updates convolution and GDN state in place without speculative snapshots.

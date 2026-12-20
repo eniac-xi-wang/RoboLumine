@@ -1,0 +1,96 @@
+# Inspect local capacity with python -m data_pipeline.recipe data_pipeline/configs/train.yaml
+# Plan with python -m data_pipeline.mix plan data_pipeline/configs/train.yaml "$out"
+# In mix run, batch limits outstanding attempts per source. In mix plan, it limits one round.
+# Shard is the maximum jobs per folder. See rua_pilot.yaml for optional RUA environments.
+# Counts are unique accepted episodes. Each source is balanced independently.
+# Index ranges are half-open. Set TOOLARM_EXTERNAL to the local HDF5 mirror.
+seed: 1216
+# false, true (one tick), or through the first command on a changed axis
+lock_first: until_effect
+cells: {native: 1, gain: 1, view: 1, both: 1}
+gains:
+  uniform: {weight: 5, shared: true, translation: [0.8, 0.9, 1.1, 1.25], rotation: 1}
+  xyz: {weight: 3, shared: false, translation: {uniform: [0.80, 1.25]}, rotation: 1}
+  mixed: {weight: 2, shared: false, translation: {uniform: [0.80, 1.25]}, rotation: {uniform: [0.85, 1.15]}}
+views:
+  left: {weight: 3, mode: fixed, params: {yaw: {uniform: [-25, -10]}}}
+  right: {weight: 3, mode: fixed, params: {yaw: {uniform: [10, 25]}}}
+  sway: {weight: 2, mode: sway, params: {yaw: {uniform: [6, 12]}, period: {integer: [60, 120]}, phase: {uniform: [0, 6.283185]}}}
+  jump: {weight: 1, mode: jump, params: {yaw: [-25, -15, 15, 25], start: {integer: [12, 48]}}}
+  wrist: {weight: 1, mode: wrist, params: {roll: [-15, -10, 10, 15], pitch: [-5, 5]}}
+sources:
+  libero:
+    kind: libero
+    repository: yifengzhu-hf/LIBERO-datasets
+    revision: f13aa24a3da8c43c7225569f28c562979fa0e35a
+    root: ${TOOLARM_SHARED}/datasets/libero
+    count: 2700
+    batch: 480
+    shard: 48
+    demos: [5, 40]
+    tasks: &train
+      libero_spatial: &spatial [1, 2, 3, 4, 5, 6, 7, 9]
+      libero_object: &object [0, 2, 3, 4, 5, 6, 7, 9]
+      libero_goal: &goal [0, 1, 2, 4, 5, 7, 8, 9]
+      libero_90: [0, 2, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 39, 40, 41, 42, 43, 44, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89]
+  pro2:
+    kind: pro2
+    repository: zhouxueyang/LIBERO-Pro2.0-Train
+    root: ${TOOLARM_EXTERNAL}/zhouxueyang/LIBERO-Pro2.0-Train
+    revision: 6c4c5524676815a88880a7025badd17fb724f7f4
+    runtime: ${TOOLARM_EXTERNAL}/pro2-runtime
+    archives:
+      root: ${TOOLARM_EXTERNAL}/zhouxueyang/LIBERO-Pro2.0-Eval
+      evaluation.zip: 473def4e586eeee7e413092e93205d602c45551623746a5fc05893812acc1db2
+      assets.zip: 1d9b1a256708b3e1906cd2730bdf980ff96a38930ae297c3cf950be794a04c08
+    index: manifests/episodes.jsonl
+    count: 6300
+    batch: 960
+    shard: 48
+    initial: [5, 40]
+    tasks: {libero_spatial: *spatial, libero_object: *object, libero_goal: *goal}
+    # Only variants whose state and appearance are reproduced in MuJoCo.
+    variants: [BASE, S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S17, S22, D01, D02, D03, D04, D05, D06, D17, D18, D20]
+  mimicgen:
+    kind: mimicgen
+    repository: amandlek/mimicgen_datasets
+    prefix: core/
+    revision: 33016f8a62c02334f929f2913af8fdd2a8a129e1
+    root: ${TOOLARM_EXTERNAL}/amandlek/mimicgen_datasets/core
+    runtime: ${TOOLARM_SHARED}/deps/mimicgen-main
+    engine: ${TOOLARM_SHARED}/deps/mg-robosuite-1.4.1
+    physics: {Sawyer: "${TOOLARM_SHARED}/deps/mg-mujoco-2.3.7"}
+    robots: [Panda]  # Add Sawyer to include NutAssembly and PickPlace.
+    count: 3000
+    batch: 480
+    shard: 48
+    demos: [0, 900]
+    files:
+      stack_d*.hdf5: Stack the red block on the green block
+      square_d*.hdf5: Fit the square nut onto the square peg
+      nut_assembly_d*.hdf5: Fit both nuts onto their matching pegs
+      pick_place_d*.hdf5: Put each item in its designated bin
+      threading_d*.hdf5: Insert the needle through the tripod
+      coffee_d*.hdf5: Put the coffee pod in the machine and close the lid
+      mug_cleanup_d*.hdf5: Place the mug in the drawer and close it
+  rua:
+    kind: rua
+    count: 3000
+    batch: 480
+    shard: 24
+    tasks: *train
+    recovery: false
+    seeds: {fixed: [5, 40], sampled: [100000, 100240]}
+  recovery:
+    kind: rua
+    count: 1000
+    batch: 480
+    shard: 24
+    recovery: true
+    recovery_steps: 400
+    seeds: {fixed: [5, 40], sampled: [200000, 200240]}
+    tasks:
+      libero_spatial: *spatial
+      libero_object: *object
+      libero_goal: [1, 4, 8]
+      libero_90: [2, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 24, 25, 26, 27, 29, 30, 31, 32, 34, 36, 37, 40, 41, 42, 43, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89]

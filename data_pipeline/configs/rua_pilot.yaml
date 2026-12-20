@@ -1,0 +1,68 @@
+# Small integration recipe. Keep the production quotas and evaluation split separate.
+# After sourcing env.sh, check CPU resets and replay with python -m data_pipeline.tests.check_scenes
+# On two scheduled GPUs, python -m data_pipeline.mix run data_pipeline/configs/rua_pilot.yaml "$out" \
+#   --replicas 2 --environments 3 --workers 8 --drain-workers 12 --label-concurrency 6
+# Counts are quotas. Multiple trials can compete for the same slot.
+# Optional runtimes here refer to the node's extracted shared packages.
+seed: 1216
+lock_first: until_effect
+cells: {native: 1, both: 1}
+gains:
+  xyz: {weight: 1, shared: true, translation: [0.9, 1.1], rotation: 1}
+views:
+  yaw: {weight: 1, mode: fixed, params: {yaw: [-12, 12]}}
+sources:
+  offline:
+    kind: libero
+    root: ${TOOLARM_SHARED}/datasets/libero
+    count: 6
+    batch: 3
+    shard: 3
+    demos: [5, 20]
+    tasks: {libero_object: [7]}
+  pro:
+    kind: rua
+    backend: liberopro
+    runtime: ${TOOLARM_SHARED}/deps/rua-stream-v1/rlp/liberopro/liberopro
+    count: 2
+    batch: 4
+    shard: 2
+    trials: 2
+    seeds: {fixed: [6, 8]}
+    tasks: {libero_object_swap: [6, 7]}
+    recovery: false
+  perturb:
+    kind: rua
+    backend: pro2
+    runtime: ${TOOLARM_EXTERNAL}/pro2-runtime
+    count: 2
+    batch: 4
+    shard: 2
+    trials: 2
+    seeds: {fixed: [6, 8]}
+    tasks: {libero_object: [7]}
+    variants: [S01, D01]
+    recovery: false
+  stack:
+    kind: rua
+    backend: mimicgen
+    root: ${TOOLARM_EXTERNAL}/amandlek/mimicgen_datasets/core
+    runtime: ${TOOLARM_SHARED}/deps/mimicgen-main
+    count: 2
+    batch: 4
+    shard: 2
+    trials: 2
+    seeds: {fixed: [5, 9]}
+    tasks: [stack_d0]
+    instructions: {stack_d0: Stack the red block on the green block}
+    recovery: false
+  recovery:
+    kind: rua
+    count: 1
+    batch: 2
+    trials: 2
+    shard: 1
+    seeds: {fixed: [5, 10]}
+    tasks: {libero_object: [2]}
+    recovery: true
+    recovery_steps: 400
