@@ -14,7 +14,7 @@
  <a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="32">RoboLumine</a>
  <nav><a href="#rollouts" data-zh="回放">Replays</a><a href="#method" data-zh="方法">Method</a><a href="#results" data-zh="评测">Results</a></nav>
  <button id="lang" type="button">中文</button>
- <a class="code" data-code href="data/source.zip" download><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><span data-zh="源码">Code</span><span aria-hidden="true">↗</span></a>
+ <a class="code" data-code href="https://github.com/eniac-xi-wang/RoboLumine"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a>
 </header>
 <main class="wrap" id="top">
 <section id="rollouts" class="hero">
@@ -71,7 +71,7 @@
   <p data-zh="单个训练种子，同一指令、仿真初态与相机位姿。RoboLumine 使用一个双相机联合模型，OpenVLA 使用三个官方单相机微调模型，分别匹配三个套件。各系统保留原生预处理与控制频率。差异反映完整系统表现，不能单独归因于某一模块。">One training seed. Each pair shares the task, initial simulator state and camera pose. RoboLumine uses one joint model and two cameras. OpenVLA uses one official single-view checkpoint per suite. Both retain their own preprocessing and control cadence. This comparison cannot isolate the effect of any one component.</p>
   <p data-zh="原始视角的 1,500 组初态中，142 组与 RoboLumine 训练或验证初态完全匹配。排除这些初态后，两者成功率为 70.84% 和 75.04%。进一步排除相同示范编号后，剩余 772 组分别为 66.84% 和 74.61%。OpenVLA 训练重合情况未知。回放是选取的成功样例，统计涵盖成功和失败。">Of 1,500 original-view pairs, 142 match a RoboLumine training or validation state. Excluding them gives 70.84% versus 75.04%. Also excluding matching demonstration IDs leaves 772 pairs, at 66.84% versus 74.61%. Overlap for OpenVLA is unknown. Replays show selected successes. Charts include failures.</p>
  </details>
- <div class="data"><a download href="data/paired.csv" data-zh="配对记录 CSV ↓">Paired trials CSV ↓</a><a download href="data/results.json" data-zh="完整结果 JSON ↓">Full results JSON ↓</a><a download href="data/eval.json" data-zh="评测配置 ↓">Evaluation settings ↓</a><a download href="data/plan.json" data-zh="训练计划 ↓">Training schedule ↓</a></div>
+ <div class="data"><a download href="data/source.zip" data-zh="源码 ZIP ↓">Source ZIP ↓</a><a download href="data/paired.csv" data-zh="配对记录 CSV ↓">Paired trials CSV ↓</a><a download href="data/results.json" data-zh="完整结果 JSON ↓">Full results JSON ↓</a><a download href="data/eval.json" data-zh="评测配置 ↓">Evaluation settings ↓</a><a download href="data/plan.json" data-zh="训练计划 ↓">Training schedule ↓</a></div>
 </section>
 <footer><b>RoboLumine</b><div><a href="https://github.com/LumineResearch/Lumine2">Lumine 2 ↗</a><a href="https://github.com/roboterax/Fast-RUA">Fast-RUA ↗</a><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO ↗</a><a href="https://github.com/openvla/openvla">OpenVLA ↗</a></div></footer>
 </main>
