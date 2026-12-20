@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 483" width="900" height="483" role="img">
+<title>Additional interventions</title><desc>Delay uses measured latency in simulation. The release row includes all 100 trials.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#172943">
+<text x="32" y="46" font-weight="700" font-size="26">Additional interventions</text>
+<text x="32" y="76" font-size="15">Delay uses measured latency in simulation. The release row includes all 100 trials.</text>
+<rect x="567" y="33" fill="#214ed6" width="14" height="14"/><text x="589" y="46" font-size="16">RoboLumine</text>
+<rect x="721" y="33" fill="#8e9eb7" width="14" height="14"/><text x="743" y="46" font-size="16">OpenVLA</text>
+<text x="32" y="136" font-weight="600" font-size="17">Action gain</text>
+<rect x="217" y="107" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="107" width="269.87" height="17" rx="3" fill="#214ed6"/>
+<text x="770" y="121" text-anchor="end" font-size="17" font-weight="600">58.67%</text>
+<text x="876" y="121" text-anchor="end" font-size="14" fill="#53637b">176/300</text>
+<rect x="217" y="132" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="132" width="332.73" height="17" rx="3" fill="#8e9eb7"/>
+<text x="770" y="146" text-anchor="end" font-size="17" font-weight="600">72.33%</text>
+<text x="876" y="146" text-anchor="end" font-size="14" fill="#53637b">217/300</text>
+<text x="32" y="218" font-weight="600" font-size="17">Gain + yaw 30°</text>
+<rect x="217" y="189" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="189" width="285.20" height="17" rx="3" fill="#214ed6"/>
+<text x="770" y="203" text-anchor="end" font-size="17" font-weight="600">62.00%</text>
+<text x="876" y="203" text-anchor="end" font-size="14" fill="#53637b">186/300</text>
+<rect x="217" y="214" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="214" width="23.00" height="17" rx="3" fill="#8e9eb7"/>
+<text x="770" y="228" text-anchor="end" font-size="17" font-weight="600">5.00%</text>
+<text x="876" y="228" text-anchor="end" font-size="14" fill="#53637b">15/300</text>
+<text x="32" y="300" font-weight="600" font-size="17">Release protocol</text>
+<rect x="217" y="271" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="271" width="331.20" height="17" rx="3" fill="#214ed6"/>
+<text x="770" y="285" text-anchor="end" font-size="17" font-weight="600">72.00%</text>
+<text x="876" y="285" text-anchor="end" font-size="14" fill="#53637b">72/100</text>
+<rect x="217" y="296" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="296" width="188.60" height="17" rx="3" fill="#8e9eb7"/>
+<text x="770" y="310" text-anchor="end" font-size="17" font-weight="600">41.00%</text>
+<text x="876" y="310" text-anchor="end" font-size="14" fill="#53637b">41/100</text>
+<text x="32" y="382" font-weight="600" font-size="17">Latency replay</text>
+<rect x="217" y="353" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="353" width="213.13" height="17" rx="3" fill="#214ed6"/>
+<text x="770" y="367" text-anchor="end" font-size="17" font-weight="600">46.33%</text>
+<text x="876" y="367" text-anchor="end" font-size="14" fill="#53637b">139/300</text>
+<rect x="217" y="378" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="378" width="12.27" height="17" rx="3" fill="#8e9eb7"/>
+<text x="770" y="392" text-anchor="end" font-size="17" font-weight="600">2.67%</text>
+<text x="876" y="392" text-anchor="end" font-size="14" fill="#53637b">8/300</text>
+<text x="32" y="458" font-size="14" fill="#53637b">LIBERO simulation  /  Task success  /  0–100%  /  One seed  /  Counts at right</text></g></svg>

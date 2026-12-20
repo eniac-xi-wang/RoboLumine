@@ -1,0 +1,908 @@
+{
+  "native": {
+    "overall": {
+      "toolarm": {
+        "n": 1500,
+        "success": 1098,
+        "pct": 73.2,
+        "native_pct": 73.2,
+        "change_pp": 0.0
+      },
+      "openvla": {
+        "n": 1500,
+        "success": 1127,
+        "pct": 75.13,
+        "native_pct": 75.13,
+        "change_pp": 0.0
+      },
+      "task_mean_pp": -1.93,
+      "paired_task_bootstrap_95": [
+        -13.2,
+        8.6
+      ]
+    },
+    "libero_spatial": {
+      "toolarm": {
+        "n": 500,
+        "success": 331,
+        "pct": 66.2,
+        "native_pct": 66.2,
+        "change_pp": 0.0
+      },
+      "openvla": {
+        "n": 500,
+        "success": 423,
+        "pct": 84.6,
+        "native_pct": 84.6,
+        "change_pp": 0.0
+      },
+      "task_mean_pp": -18.4,
+      "paired_task_bootstrap_95": [
+        -37.8,
+        -0.0
+      ]
+    },
+    "libero_object": {
+      "toolarm": {
+        "n": 500,
+        "success": 414,
+        "pct": 82.8,
+        "native_pct": 82.8,
+        "change_pp": 0.0
+      },
+      "openvla": {
+        "n": 500,
+        "success": 329,
+        "pct": 65.8,
+        "native_pct": 65.8,
+        "change_pp": 0.0
+      },
+      "task_mean_pp": 17.0,
+      "paired_task_bootstrap_95": [
+        5.2,
+        28.6
+      ]
+    },
+    "libero_goal": {
+      "toolarm": {
+        "n": 500,
+        "success": 353,
+        "pct": 70.6,
+        "native_pct": 70.6,
+        "change_pp": 0.0
+      },
+      "openvla": {
+        "n": 500,
+        "success": 375,
+        "pct": 75.0,
+        "native_pct": 75.0,
+        "change_pp": 0.0
+      },
+      "task_mean_pp": -4.4,
+      "paired_task_bootstrap_95": [
+        -24.0,
+        12.4
+      ]
+    },
+    "no_exact_state_match": {
+      "toolarm": {
+        "n": 1358,
+        "success": 962,
+        "pct": 70.84,
+        "native_pct": 70.84,
+        "change_pp": 0.0
+      },
+      "openvla": {
+        "n": 1358,
+        "success": 1019,
+        "pct": 75.04,
+        "native_pct": 75.04,
+        "change_pp": 0.0
+      },
+      "task_mean_pp": -2.35,
+      "paired_task_bootstrap_95": [
+        -13.59,
+        8.19
+      ]
+    },
+    "no_exact_or_source_id_match": {
+      "toolarm": {
+        "n": 772,
+        "success": 516,
+        "pct": 66.84,
+        "native_pct": 66.84,
+        "change_pp": 0.0
+      },
+      "openvla": {
+        "n": 772,
+        "success": 576,
+        "pct": 74.61,
+        "native_pct": 74.61,
+        "change_pp": 0.0
+      },
+      "task_mean_pp": -3.61,
+      "paired_task_bootstrap_95": [
+        -15.7,
+        7.65
+      ]
+    }
+  },
+  "yaw_m30": {
+    "overall": {
+      "toolarm": {
+        "n": 1500,
+        "success": 1056,
+        "pct": 70.4,
+        "native_pct": 73.2,
+        "change_pp": -2.8
+      },
+      "openvla": {
+        "n": 1500,
+        "success": 45,
+        "pct": 3.0,
+        "native_pct": 75.13,
+        "change_pp": -72.13
+      },
+      "task_mean_pp": 67.4,
+      "paired_task_bootstrap_95": [
+        55.73,
+        78.0
+      ]
+    },
+    "libero_spatial": {
+      "toolarm": {
+        "n": 500,
+        "success": 318,
+        "pct": 63.6,
+        "native_pct": 66.2,
+        "change_pp": -2.6
+      },
+      "openvla": {
+        "n": 500,
+        "success": 35,
+        "pct": 7.0,
+        "native_pct": 84.6,
+        "change_pp": -77.6
+      },
+      "task_mean_pp": 56.6,
+      "paired_task_bootstrap_95": [
+        36.6,
+        75.2
+      ]
+    },
+    "libero_object": {
+      "toolarm": {
+        "n": 500,
+        "success": 395,
+        "pct": 79.0,
+        "native_pct": 82.8,
+        "change_pp": -3.8
+      },
+      "openvla": {
+        "n": 500,
+        "success": 0,
+        "pct": 0.0,
+        "native_pct": 65.8,
+        "change_pp": -65.8
+      },
+      "task_mean_pp": 79.0,
+      "paired_task_bootstrap_95": [
+        63.6,
+        91.0
+      ]
+    },
+    "libero_goal": {
+      "toolarm": {
+        "n": 500,
+        "success": 343,
+        "pct": 68.6,
+        "native_pct": 70.6,
+        "change_pp": -2.0
+      },
+      "openvla": {
+        "n": 500,
+        "success": 10,
+        "pct": 2.0,
+        "native_pct": 75.0,
+        "change_pp": -73.0
+      },
+      "task_mean_pp": 66.6,
+      "paired_task_bootstrap_95": [
+        43.2,
+        86.6
+      ]
+    },
+    "no_exact_state_match": {
+      "toolarm": {
+        "n": 1358,
+        "success": 923,
+        "pct": 67.97,
+        "native_pct": 70.84,
+        "change_pp": -2.87
+      },
+      "openvla": {
+        "n": 1358,
+        "success": 43,
+        "pct": 3.17,
+        "native_pct": 75.04,
+        "change_pp": -71.87
+      },
+      "task_mean_pp": 66.85,
+      "paired_task_bootstrap_95": [
+        55.3,
+        77.32
+      ]
+    },
+    "no_exact_or_source_id_match": {
+      "toolarm": {
+        "n": 772,
+        "success": 491,
+        "pct": 63.6,
+        "native_pct": 66.84,
+        "change_pp": -3.24
+      },
+      "openvla": {
+        "n": 772,
+        "success": 18,
+        "pct": 2.33,
+        "native_pct": 74.61,
+        "change_pp": -72.28
+      },
+      "task_mean_pp": 67.09,
+      "paired_task_bootstrap_95": [
+        55.5,
+        77.82
+      ]
+    }
+  },
+  "yaw_p30": {
+    "overall": {
+      "toolarm": {
+        "n": 1500,
+        "success": 1069,
+        "pct": 71.27,
+        "native_pct": 73.2,
+        "change_pp": -1.93
+      },
+      "openvla": {
+        "n": 1500,
+        "success": 77,
+        "pct": 5.13,
+        "native_pct": 75.13,
+        "change_pp": -70.0
+      },
+      "task_mean_pp": 66.13,
+      "paired_task_bootstrap_95": [
+        54.66,
+        76.67
+      ]
+    },
+    "libero_spatial": {
+      "toolarm": {
+        "n": 500,
+        "success": 340,
+        "pct": 68.0,
+        "native_pct": 66.2,
+        "change_pp": 1.8
+      },
+      "openvla": {
+        "n": 500,
+        "success": 16,
+        "pct": 3.2,
+        "native_pct": 84.6,
+        "change_pp": -81.4
+      },
+      "task_mean_pp": 64.8,
+      "paired_task_bootstrap_95": [
+        42.8,
+        84.8
+      ]
+    },
+    "libero_object": {
+      "toolarm": {
+        "n": 500,
+        "success": 402,
+        "pct": 80.4,
+        "native_pct": 82.8,
+        "change_pp": -2.4
+      },
+      "openvla": {
+        "n": 500,
+        "success": 0,
+        "pct": 0.0,
+        "native_pct": 65.8,
+        "change_pp": -65.8
+      },
+      "task_mean_pp": 80.4,
+      "paired_task_bootstrap_95": [
+        66.0,
+        92.2
+      ]
+    },
+    "libero_goal": {
+      "toolarm": {
+        "n": 500,
+        "success": 327,
+        "pct": 65.4,
+        "native_pct": 70.6,
+        "change_pp": -5.2
+      },
+      "openvla": {
+        "n": 500,
+        "success": 61,
+        "pct": 12.2,
+        "native_pct": 75.0,
+        "change_pp": -62.8
+      },
+      "task_mean_pp": 53.2,
+      "paired_task_bootstrap_95": [
+        35.0,
+        69.0
+      ]
+    },
+    "no_exact_state_match": {
+      "toolarm": {
+        "n": 1358,
+        "success": 938,
+        "pct": 69.07,
+        "native_pct": 70.84,
+        "change_pp": -1.77
+      },
+      "openvla": {
+        "n": 1358,
+        "success": 68,
+        "pct": 5.01,
+        "native_pct": 75.04,
+        "change_pp": -70.03
+      },
+      "task_mean_pp": 65.7,
+      "paired_task_bootstrap_95": [
+        54.4,
+        76.09
+      ]
+    },
+    "no_exact_or_source_id_match": {
+      "toolarm": {
+        "n": 772,
+        "success": 505,
+        "pct": 65.41,
+        "native_pct": 66.84,
+        "change_pp": -1.42
+      },
+      "openvla": {
+        "n": 772,
+        "success": 32,
+        "pct": 4.15,
+        "native_pct": 74.61,
+        "change_pp": -70.47
+      },
+      "task_mean_pp": 66.3,
+      "paired_task_bootstrap_95": [
+        54.93,
+        76.85
+      ]
+    }
+  },
+  "gain": {
+    "overall": {
+      "toolarm": {
+        "n": 300,
+        "success": 176,
+        "pct": 58.67,
+        "native_pct": 72.33,
+        "change_pp": -13.67
+      },
+      "openvla": {
+        "n": 300,
+        "success": 217,
+        "pct": 72.33,
+        "native_pct": 81.33,
+        "change_pp": -9.0
+      },
+      "task_mean_pp": -13.67,
+      "paired_task_bootstrap_95": [
+        -27.67,
+        -0.33
+      ]
+    },
+    "libero_spatial": {
+      "toolarm": {
+        "n": 100,
+        "success": 51,
+        "pct": 51.0,
+        "native_pct": 59.0,
+        "change_pp": -8.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 78,
+        "pct": 78.0,
+        "native_pct": 92.0,
+        "change_pp": -14.0
+      },
+      "task_mean_pp": -27.0,
+      "paired_task_bootstrap_95": [
+        -50.0,
+        -2.0
+      ]
+    },
+    "libero_object": {
+      "toolarm": {
+        "n": 100,
+        "success": 65,
+        "pct": 65.0,
+        "native_pct": 86.0,
+        "change_pp": -21.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 59,
+        "pct": 59.0,
+        "native_pct": 73.0,
+        "change_pp": -14.0
+      },
+      "task_mean_pp": 6.0,
+      "paired_task_bootstrap_95": [
+        -9.0,
+        19.0
+      ]
+    },
+    "libero_goal": {
+      "toolarm": {
+        "n": 100,
+        "success": 60,
+        "pct": 60.0,
+        "native_pct": 72.0,
+        "change_pp": -12.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 80,
+        "pct": 80.0,
+        "native_pct": 79.0,
+        "change_pp": 1.0
+      },
+      "task_mean_pp": -20.0,
+      "paired_task_bootstrap_95": [
+        -47.0,
+        6.0
+      ]
+    },
+    "no_exact_state_match": {
+      "toolarm": {
+        "n": 300,
+        "success": 176,
+        "pct": 58.67,
+        "native_pct": 72.33,
+        "change_pp": -13.67
+      },
+      "openvla": {
+        "n": 300,
+        "success": 217,
+        "pct": 72.33,
+        "native_pct": 81.33,
+        "change_pp": -9.0
+      },
+      "task_mean_pp": -13.67,
+      "paired_task_bootstrap_95": [
+        -27.67,
+        -0.33
+      ]
+    },
+    "no_exact_or_source_id_match": {
+      "toolarm": {
+        "n": 300,
+        "success": 176,
+        "pct": 58.67,
+        "native_pct": 72.33,
+        "change_pp": -13.67
+      },
+      "openvla": {
+        "n": 300,
+        "success": 217,
+        "pct": 72.33,
+        "native_pct": 81.33,
+        "change_pp": -9.0
+      },
+      "task_mean_pp": -13.67,
+      "paired_task_bootstrap_95": [
+        -27.67,
+        -0.33
+      ]
+    }
+  },
+  "combined": {
+    "overall": {
+      "toolarm": {
+        "n": 300,
+        "success": 186,
+        "pct": 62.0,
+        "native_pct": 72.33,
+        "change_pp": -10.33
+      },
+      "openvla": {
+        "n": 300,
+        "success": 15,
+        "pct": 5.0,
+        "native_pct": 81.33,
+        "change_pp": -76.33
+      },
+      "task_mean_pp": 57.0,
+      "paired_task_bootstrap_95": [
+        45.33,
+        68.33
+      ]
+    },
+    "libero_spatial": {
+      "toolarm": {
+        "n": 100,
+        "success": 54,
+        "pct": 54.0,
+        "native_pct": 59.0,
+        "change_pp": -5.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 2,
+        "pct": 2.0,
+        "native_pct": 92.0,
+        "change_pp": -90.0
+      },
+      "task_mean_pp": 52.0,
+      "paired_task_bootstrap_95": [
+        31.0,
+        73.0
+      ]
+    },
+    "libero_object": {
+      "toolarm": {
+        "n": 100,
+        "success": 76,
+        "pct": 76.0,
+        "native_pct": 86.0,
+        "change_pp": -10.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 0,
+        "pct": 0.0,
+        "native_pct": 73.0,
+        "change_pp": -73.0
+      },
+      "task_mean_pp": 76.0,
+      "paired_task_bootstrap_95": [
+        62.98,
+        88.0
+      ]
+    },
+    "libero_goal": {
+      "toolarm": {
+        "n": 100,
+        "success": 56,
+        "pct": 56.0,
+        "native_pct": 72.0,
+        "change_pp": -16.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 13,
+        "pct": 13.0,
+        "native_pct": 79.0,
+        "change_pp": -66.0
+      },
+      "task_mean_pp": 43.0,
+      "paired_task_bootstrap_95": [
+        23.0,
+        62.0
+      ]
+    },
+    "no_exact_state_match": {
+      "toolarm": {
+        "n": 300,
+        "success": 186,
+        "pct": 62.0,
+        "native_pct": 72.33,
+        "change_pp": -10.33
+      },
+      "openvla": {
+        "n": 300,
+        "success": 15,
+        "pct": 5.0,
+        "native_pct": 81.33,
+        "change_pp": -76.33
+      },
+      "task_mean_pp": 57.0,
+      "paired_task_bootstrap_95": [
+        45.33,
+        68.33
+      ]
+    },
+    "no_exact_or_source_id_match": {
+      "toolarm": {
+        "n": 300,
+        "success": 186,
+        "pct": 62.0,
+        "native_pct": 72.33,
+        "change_pp": -10.33
+      },
+      "openvla": {
+        "n": 300,
+        "success": 15,
+        "pct": 5.0,
+        "native_pct": 81.33,
+        "change_pp": -76.33
+      },
+      "task_mean_pp": 57.0,
+      "paired_task_bootstrap_95": [
+        45.33,
+        68.33
+      ]
+    }
+  },
+  "recovery": {
+    "overall": {
+      "toolarm": {
+        "n": 100,
+        "success": 72,
+        "pct": 72.0,
+        "native_pct": 86.0,
+        "change_pp": -14.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 41,
+        "pct": 41.0,
+        "native_pct": 73.0,
+        "change_pp": -32.0
+      },
+      "task_mean_pp": 31.0,
+      "paired_task_bootstrap_95": [
+        13.0,
+        50.0
+      ]
+    },
+    "libero_object": {
+      "toolarm": {
+        "n": 100,
+        "success": 72,
+        "pct": 72.0,
+        "native_pct": 86.0,
+        "change_pp": -14.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 41,
+        "pct": 41.0,
+        "native_pct": 73.0,
+        "change_pp": -32.0
+      },
+      "task_mean_pp": 31.0,
+      "paired_task_bootstrap_95": [
+        13.0,
+        50.0
+      ]
+    },
+    "no_exact_state_match": {
+      "toolarm": {
+        "n": 100,
+        "success": 72,
+        "pct": 72.0,
+        "native_pct": 86.0,
+        "change_pp": -14.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 41,
+        "pct": 41.0,
+        "native_pct": 73.0,
+        "change_pp": -32.0
+      },
+      "task_mean_pp": 31.0,
+      "paired_task_bootstrap_95": [
+        13.0,
+        50.0
+      ]
+    },
+    "no_exact_or_source_id_match": {
+      "toolarm": {
+        "n": 100,
+        "success": 72,
+        "pct": 72.0,
+        "native_pct": 86.0,
+        "change_pp": -14.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 41,
+        "pct": 41.0,
+        "native_pct": 73.0,
+        "change_pp": -32.0
+      },
+      "task_mean_pp": 31.0,
+      "paired_task_bootstrap_95": [
+        13.0,
+        50.0
+      ]
+    },
+    "recovery": {
+      "toolarm": {
+        "triggers": 87,
+        "after_drop": {
+          "n": 83,
+          "success": 70,
+          "pct": 84.34
+        }
+      },
+      "openvla": {
+        "triggers": 76,
+        "after_drop": {
+          "n": 75,
+          "success": 41,
+          "pct": 54.67
+        }
+      }
+    }
+  },
+  "timed": {
+    "overall": {
+      "toolarm": {
+        "n": 300,
+        "success": 139,
+        "pct": 46.33,
+        "native_pct": 72.33,
+        "change_pp": -26.0
+      },
+      "openvla": {
+        "n": 300,
+        "success": 8,
+        "pct": 2.67,
+        "native_pct": 81.33,
+        "change_pp": -78.67
+      },
+      "task_mean_pp": 43.67,
+      "paired_task_bootstrap_95": [
+        32.33,
+        55.0
+      ]
+    },
+    "libero_spatial": {
+      "toolarm": {
+        "n": 100,
+        "success": 43,
+        "pct": 43.0,
+        "native_pct": 59.0,
+        "change_pp": -16.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 1,
+        "pct": 1.0,
+        "native_pct": 92.0,
+        "change_pp": -91.0
+      },
+      "task_mean_pp": 42.0,
+      "paired_task_bootstrap_95": [
+        22.0,
+        64.0
+      ]
+    },
+    "libero_object": {
+      "toolarm": {
+        "n": 100,
+        "success": 42,
+        "pct": 42.0,
+        "native_pct": 86.0,
+        "change_pp": -44.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 0,
+        "pct": 0.0,
+        "native_pct": 73.0,
+        "change_pp": -73.0
+      },
+      "task_mean_pp": 42.0,
+      "paired_task_bootstrap_95": [
+        28.0,
+        56.0
+      ]
+    },
+    "libero_goal": {
+      "toolarm": {
+        "n": 100,
+        "success": 54,
+        "pct": 54.0,
+        "native_pct": 72.0,
+        "change_pp": -18.0
+      },
+      "openvla": {
+        "n": 100,
+        "success": 7,
+        "pct": 7.0,
+        "native_pct": 79.0,
+        "change_pp": -72.0
+      },
+      "task_mean_pp": 47.0,
+      "paired_task_bootstrap_95": [
+        25.0,
+        70.0
+      ]
+    },
+    "no_exact_state_match": {
+      "toolarm": {
+        "n": 300,
+        "success": 139,
+        "pct": 46.33,
+        "native_pct": 72.33,
+        "change_pp": -26.0
+      },
+      "openvla": {
+        "n": 300,
+        "success": 8,
+        "pct": 2.67,
+        "native_pct": 81.33,
+        "change_pp": -78.67
+      },
+      "task_mean_pp": 43.67,
+      "paired_task_bootstrap_95": [
+        32.33,
+        55.0
+      ]
+    },
+    "no_exact_or_source_id_match": {
+      "toolarm": {
+        "n": 300,
+        "success": 139,
+        "pct": 46.33,
+        "native_pct": 72.33,
+        "change_pp": -26.0
+      },
+      "openvla": {
+        "n": 300,
+        "success": 8,
+        "pct": 2.67,
+        "native_pct": 81.33,
+        "change_pp": -78.67
+      },
+      "task_mean_pp": 43.67,
+      "paired_task_bootstrap_95": [
+        32.33,
+        55.0
+      ]
+    }
+  },
+  "both_yaws": {
+    "toolarm": {
+      "n": 3000,
+      "success": 2125,
+      "pct": 70.83,
+      "native_pct": 73.2,
+      "change_pp": -2.37
+    },
+    "openvla": {
+      "n": 3000,
+      "success": 122,
+      "pct": 4.07,
+      "native_pct": 75.13,
+      "change_pp": -71.07
+    },
+    "task_mean_pp": 66.77,
+    "paired_task_bootstrap_95": [
+      55.6,
+      76.93
+    ]
+  },
+  "decision_ms": {
+    "toolarm": {
+      "median": 75.501,
+      "p95": 248.45649999999995,
+      "within_period": 0.9147520976353928
+    },
+    "openvla": {
+      "median": 242.579,
+      "p95": 249.559,
+      "within_period": 0.0
+    }
+  },
+  "unmatched_frame_count": 1149
+}

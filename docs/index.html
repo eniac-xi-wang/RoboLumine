@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboLumine · From Streaming Game Agents to Robotic Manipulation</title>
+<meta name="description" content="Explore six synchronized LIBERO replays, the streaming vision-language-action policy and results from 5,500 paired simulations.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script src="results.js" defer></script><script src="site.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+ <a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="32">RoboLumine</a>
+ <nav><a href="#rollouts" data-zh="回放">Replays</a><a href="#method" data-zh="方法">Method</a><a href="#results" data-zh="评测">Results</a></nav>
+ <button id="lang" type="button">中文</button>
+ <a class="code" data-code href="data/source.zip" download><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><span data-zh="源码">Code</span><span aria-hidden="true">↗</span></a>
+</header>
+<main class="wrap" id="top">
+<section id="rollouts" class="hero">
+ <div class="lead">
+  <div class="eyebrow"><i></i>Vision · Language · Action</div>
+  <h1>Robo<span>Lumine</span></h1>
+  <h2 data-zh="从流式游戏智能体到机械臂操作">From Streaming Game Agents to Robotic Manipulation</h2>
+  <p data-zh="在连续控制中，哪些时刻需要重新规划？RoboLumine 结合主相机与腕部视角，持续输出动作，只在关键节点生成自然语言计划。">When should a robot pause to plan? RoboLumine tracks two camera views, predicts actions at each control tick and generates a short plan at selected moments.</p>
+  <div class="by"><a href="https://eniac-xi-wang.github.io/" data-zh="王启年">Qinian Wang</a><span data-zh="上海交通大学">Shanghai Jiao Tong University</span></div>
+  <div class="actions"><a class="cta" href="#results"><span data-zh="查看评测">Explore results</span> ↓</a><a class="more" href="#method"><span data-zh="模型设计">How it works</span> ↘</a></div>
+ </div>
+ <article id="demo">
+  <div class="metarow"><span class="tag" id="ordinal"></span><span class="pass" data-zh="仿真成功">Success · Simulation</span></div>
+  <div class="film">
+   <video id="movie" controls playsinline preload="none" poster="media/milk.jpg" src="media/milk.mp4" muted aria-label="LIBERO replay, external and wrist cameras"></video>
+   <span class="cam" data-zh="主相机">Main</span><span class="cam wrist" data-zh="腕部相机">Wrist</span>
+  </div>
+  <div class="caption"><h3 id="clipTitle" aria-live="polite"></h3><span id="duration"></span></div>
+  <p id="clipText"></p>
+  <div id="choices" role="group" aria-label="Episodes"></div>
+  <div id="trace"><div class="tracehead"><span data-zh="决策时间轴">Decision timeline</span><span class="key"><i></i><span data-zh="规划">Plan</span><b></b><span data-zh="干预">Intervention</span></span></div>
+   <div id="track"><div id="marks"></div><div id="playhead"></div><input aria-label="Seek episode" id="seek" type="range" min="0" value="0" step="1"></div>
+   <div class="metarow"><span id="case"></span><div><a id="log" download>JSON ↓</a><a id="download" download>MP4 ↓</a></div></div>
+  </div>
+ </article>
+</section>
+<noscript><p>JavaScript is required to switch episodes and compare runs. <a href="figures/overview.svg">View the results chart</a>.</p></noscript>
+<section class="section" id="method">
+ <div class="sectionhead"><span class="number">01</span><h2 data-zh="持续执行，按需规划">Continuous actions, sparse plans</h2></div>
+ <p class="intro" data-zh="游戏智能体和机械臂都需要持续响应视觉反馈。借鉴 Lumine 2 的 SASH 架构，模型保留近期观测与较早的决策节点，使计划与动作可以在不同时间尺度上更新。">Game agents and robot arms both respond to a stream of visual feedback. Following Lumine 2’s SASH design, the policy keeps recent observations and earlier decision points so that plans and movements can update at different rates.</p>
+ <div class="diagram">
+  <div><span class="lab">01 / <span data-zh="观测">OBSERVE</span></span><strong data-zh="双视角输入">Two camera views</strong><p data-zh="主相机与腕部相机各提供一帧 224 × 224 图像。">The policy receives two 224 × 224 images from the scene and the wrist.</p></div>
+  <div><span class="lab">02 / <span data-zh="记忆">REMEMBER</span></span><strong>Qwen3.5-9B + SASH</strong><p data-zh="保留最近的连续画面及最多 15 个历史决策节点。">Keep the current segment and up to 15 earlier planning anchors.</p></div>
+  <div><span class="lab">03 / <span data-zh="决策">PLAN &amp; ACT</span></span><strong data-zh="双路投机解码">Two draft paths</strong><p data-zh="MTP 预测思考文本。有限状态机根据上一周期指令生成候选动作。">MTP drafts plan tokens. A finite-state machine drafts actions using the last command.</p></div>
+  <div><span class="lab">04 / <span data-zh="执行">EXECUTE</span></span><strong data-zh="5 Hz 闭环控制">5 Hz control loop</strong><p data-zh="平移与旋转分为九档，夹爪独立编码。每四个仿真步更新一次动作。">Nine levels per motion axis and a separate gripper command. Update every four simulator steps.</p></div>
+ </div>
+ <div class="explain">
+  <div><h3 data-zh="数据与训练 · 5,380 步">Training · 5,380 steps</h3><p data-zh="以离线示范和 Fast-RUA 轨迹训练纯动作策略，再由 Qwen3.8-27B 结合相邻画面将动作转写为计划。第二阶段交错训练稀疏计划与动作，并联合训练 MTP。两个阶段均混入视觉问答样本。">Offline demonstrations and Fast-RUA rollouts teach the action policy. Qwen3.8-27B converts motion segments and nearby frames into short plans. The second stage interleaves these plans with actions and trains MTP. Both stages include visual question answering.</p>
+  <div id="steps"><span>2,284</span><span>3,096</span></div><div class="spread"><span data-zh="动作训练 · 3 轮">Actions · 3 epochs</span><span data-zh="计划与动作 · 5 轮">Plans + actions · 5 epochs</span></div></div>
+  <div><h3 data-zh="从采图到输出动作">From image capture to action</h3><p data-zh="在原始视角下，单张 A100 实测 65,550 次决策，91.5% 在 200 毫秒的控制周期内完成。计时包括图像采集与推理，不包括仿真器执行动作的时间。">Across 65,550 decisions on a single A100 per worker, 91.5% fit within the 200 ms control period. Timing covers capture and inference in the original view, excluding simulator stepping.</p>
+  <div class="speed"><div><strong>75.5 <small>ms</small></strong><span data-zh="中位延迟">Median latency</span></div><div><strong>248.5 <small>ms</small></strong><span data-zh="第 95 百分位延迟">95th percentile</span></div></div></div>
+ </div>
+</section>
+<section class="section" id="results">
+ <div class="sectionhead"><span class="number">02</span><h2 data-zh="LIBERO 配对评测">Paired LIBERO evaluation</h2></div>
+ <p class="intro" data-zh="30 项任务，5,500 组配对仿真。相机偏转 30° 后，RoboLumine 和 OpenVLA 的成功率分别为 70.8% 和 4.1%。物体掉落后，两者分别完成 84.3% 和 54.7% 的任务。在原始视角和单独放大动作幅度的实验中，OpenVLA 总体表现更好。">Thirty tasks, 5,500 paired trials. With 30° camera shifts, RoboLumine completed 70.8% of tasks versus 4.1% for OpenVLA. After a drop, the rates were 84.3% and 54.7%. OpenVLA led overall with the original view and under action gain alone.</p>
+ <div id="tabs" role="group" aria-label="Chart"><button data-key="overview" data-zh="视角与恢复">View &amp; recovery</button><button data-key="suites" data-zh="基础任务">Task suites</button><button data-key="stress" data-zh="其他干预">Other tests</button></div>
+ <figure>
+  <div class="legend"><span><i></i>RoboLumine</span><span><i></i>OpenVLA</span><a id="svg" download data-zh="下载图表 ↓">Chart SVG ↓</a></div>
+  <div id="bars" aria-live="polite"></div>
+  <figcaption id="note"></figcaption>
+ </figure>
+ <details open><summary data-zh="评测口径与局限">Protocol and limitations</summary>
+  <p data-zh="单个训练种子，同一指令、仿真初态与相机位姿。RoboLumine 使用一个双相机联合模型，OpenVLA 使用三个官方单相机微调模型，分别匹配三个套件。各系统保留原生预处理与控制频率。差异反映完整系统表现，不能单独归因于某一模块。">One training seed. Each pair shares the task, initial simulator state and camera pose. RoboLumine uses one joint model and two cameras. OpenVLA uses one official single-view checkpoint per suite. Both retain their own preprocessing and control cadence. This comparison cannot isolate the effect of any one component.</p>
+  <p data-zh="原始视角的 1,500 组初态中，142 组与 RoboLumine 训练或验证初态完全匹配。排除这些初态后，两者成功率为 70.84% 和 75.04%。进一步排除相同示范编号后，剩余 772 组分别为 66.84% 和 74.61%。OpenVLA 训练重合情况未知。回放是选取的成功样例，统计涵盖成功和失败。">Of 1,500 original-view pairs, 142 match a RoboLumine training or validation state. Excluding them gives 70.84% versus 75.04%. Also excluding matching demonstration IDs leaves 772 pairs, at 66.84% versus 74.61%. Overlap for OpenVLA is unknown. Replays show selected successes. Charts include failures.</p>
+ </details>
+ <div class="data"><a download href="data/paired.csv" data-zh="配对记录 CSV ↓">Paired trials CSV ↓</a><a download href="data/results.json" data-zh="完整结果 JSON ↓">Full results JSON ↓</a><a download href="data/eval.json" data-zh="评测配置 ↓">Evaluation settings ↓</a><a download href="data/plan.json" data-zh="训练计划 ↓">Training schedule ↓</a></div>
+</section>
+<footer><b>RoboLumine</b><div><a href="https://github.com/LumineResearch/Lumine2">Lumine 2 ↗</a><a href="https://github.com/roboterax/Fast-RUA">Fast-RUA ↗</a><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO ↗</a><a href="https://github.com/openvla/openvla">OpenVLA ↗</a></div></footer>
+</main>
+</body>
+</html>

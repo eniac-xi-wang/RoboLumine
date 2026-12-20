@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 565" width="900" height="565" role="img">
+<title>Camera shift and recovery</title><desc>Recovery counts only objects that fell at least 4 cm.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#172943">
+<text x="32" y="46" font-weight="700" font-size="26">Camera shift and recovery</text>
+<text x="32" y="76" font-size="15">Recovery counts only objects that fell at least 4 cm.</text>
+<rect x="567" y="33" fill="#214ed6" width="14" height="14"/><text x="589" y="46" font-size="16">RoboLumine</text>
+<rect x="721" y="33" fill="#8e9eb7" width="14" height="14"/><text x="743" y="46" font-size="16">OpenVLA</text>
+<text x="32" y="136" font-weight="600" font-size="17">Original view</text>
+<rect x="217" y="107" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="107" width="336.72" height="17" rx="3" fill="#214ed6"/>
+<text x="770" y="121" text-anchor="end" font-size="17" font-weight="600">73.20%</text>
+<text x="876" y="121" text-anchor="end" font-size="14" fill="#53637b">1098/1500</text>
+<rect x="217" y="132" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="132" width="345.61" height="17" rx="3" fill="#8e9eb7"/>
+<text x="770" y="146" text-anchor="end" font-size="17" font-weight="600">75.13%</text>
+<text x="876" y="146" text-anchor="end" font-size="14" fill="#53637b">1127/1500</text>
+<text x="32" y="218" font-weight="600" font-size="17">Yaw −30°</text>
+<rect x="217" y="189" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="189" width="323.84" height="17" rx="3" fill="#214ed6"/>
+<text x="770" y="203" text-anchor="end" font-size="17" font-weight="600">70.40%</text>
+<text x="876" y="203" text-anchor="end" font-size="14" fill="#53637b">1056/1500</text>
+<rect x="217" y="214" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="214" width="13.80" height="17" rx="3" fill="#8e9eb7"/>
+<text x="770" y="228" text-anchor="end" font-size="17" font-weight="600">3.00%</text>
+<text x="876" y="228" text-anchor="end" font-size="14" fill="#53637b">45/1500</text>
+<text x="32" y="300" font-weight="600" font-size="17">Yaw +30°</text>
+<rect x="217" y="271" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="271" width="327.83" height="17" rx="3" fill="#214ed6"/>
+<text x="770" y="285" text-anchor="end" font-size="17" font-weight="600">71.27%</text>
+<text x="876" y="285" text-anchor="end" font-size="14" fill="#53637b">1069/1500</text>
+<rect x="217" y="296" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="296" width="23.61" height="17" rx="3" fill="#8e9eb7"/>
+<text x="770" y="310" text-anchor="end" font-size="17" font-weight="600">5.13%</text>
+<text x="876" y="310" text-anchor="end" font-size="14" fill="#53637b">77/1500</text>
+<text x="32" y="382" font-weight="600" font-size="17">Both yaw angles</text>
+<rect x="217" y="353" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="353" width="325.83" height="17" rx="3" fill="#214ed6"/>
+<text x="770" y="367" text-anchor="end" font-size="17" font-weight="600">70.83%</text>
+<text x="876" y="367" text-anchor="end" font-size="14" fill="#53637b">2125/3000</text>
+<rect x="217" y="378" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="378" width="18.71" height="17" rx="3" fill="#8e9eb7"/>
+<text x="770" y="392" text-anchor="end" font-size="17" font-weight="600">4.07%</text>
+<text x="876" y="392" text-anchor="end" font-size="14" fill="#53637b">122/3000</text>
+<text x="32" y="464" font-weight="600" font-size="17">After a drop</text>
+<rect x="217" y="435" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="435" width="387.95" height="17" rx="3" fill="#214ed6"/>
+<text x="770" y="449" text-anchor="end" font-size="17" font-weight="600">84.34%</text>
+<text x="876" y="449" text-anchor="end" font-size="14" fill="#53637b">70/83</text>
+<rect x="217" y="460" width="460" height="17" rx="3" fill="#f0f3f8"/>
+<rect x="217" y="460" width="251.47" height="17" rx="3" fill="#8e9eb7"/>
+<text x="770" y="474" text-anchor="end" font-size="17" font-weight="600">54.67%</text>
+<text x="876" y="474" text-anchor="end" font-size="14" fill="#53637b">41/75</text>
+<text x="32" y="540" font-size="14" fill="#53637b">LIBERO simulation  /  Task success  /  0–100%  /  One seed  /  Counts at right</text></g></svg>

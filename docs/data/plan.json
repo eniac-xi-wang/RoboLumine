@@ -1,0 +1,1 @@
+[{"name": "stage1", "steps": 2284, "epochs": 3, "val_routes": 4259, "val_think": 0, "val_first_think": 0, "vqa_input": 0.1000011403022935}, {"name": "stage2", "steps": 3096, "epochs": 5, "val_routes": 1556, "val_think": 112, "val_first_think": 6, "vqa_input": 0.10000096703859353}]

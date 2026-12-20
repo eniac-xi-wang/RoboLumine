@@ -1,0 +1,18 @@
+{
+  "seed": 7, "environment_seed": 0,
+  "suites": {"libero_spatial": 220, "libero_object": 280, "libero_goal": 300},
+  "groups": {
+    "native": {"initials":[0,50]},
+    "yaw_m30": {"initials":[0,50],"yaw":-30},
+    "yaw_p30": {"initials":[0,50],"yaw":30},
+    "gain": {"initials":[40,50],"gain":true},
+    "combined": {"initials":[40,50],"gain":true,"yaw":30},
+    "recovery": {"initials":[40,50],"suites":["libero_object"],"release":true},
+    "timed": {"initials":[40,50],"delayed":true}
+  },
+  "gain":[1.3,1.3,1.3,1.2,1.2,1.2],
+  "drop":{"lift_cm":5.0,"fall_cm":4.0,"open_steps":20},
+  "settle_steps":10,
+  "step_ms":50,
+  "policies":{"toolarm":4,"openvla":1}
+}
