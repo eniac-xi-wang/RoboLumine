@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#f7f7f4">
 <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <link rel="preload" as="font" type="font/ttf" href="fonts/manrope.ttf" crossorigin>
-<link rel="stylesheet" href="site.css?v=4">
-<script src="results.js?v=4" defer></script>
-<script src="site.js?v=4" defer></script>
+<link rel="stylesheet" href="site.css?v=5">
+<script src="results.js?v=5" defer></script>
+<script src="site.js?v=5" defer></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -76,6 +76,7 @@
  <div id="choices" role="group" aria-label="Rollouts"></div>
  <article id="demo">
   <div id="player">
+   <div class="feed">
     <div class="film">
      <video id="movie" controls playsinline preload="metadata" poster="frames/milk-0.jpg" src="media/milk.mp4" muted aria-label="LIBERO simulation"></video>
      <div class="cams"><span data-zh="主相机">Scene</span><span data-zh="腕部相机">Wrist</span></div>
@@ -88,30 +89,26 @@
      <button type="button" id="speed">1×</button>
      <button type="button" id="full"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></button>
     </div>
-  </div>
-  <div class="cues">
-  <button id="inspect" aria-expanded="false" aria-controls="details" type="button">
-   <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
-   <span data-zh="模型输出">Model output</span>
-  </button>
-   <a id="log" download>JSON<svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
-   <a id="download" download>MP4<svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
-  </div>
-    <div class="inspector" id="details" hidden>
-     <div class="planReadout">
+   </div>
+   <div class="inspector" id="details">
+    <div class="planReadout">
      <div class="panelhead">
       <h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4v-4M8 9h8m-8 3h5"/></svg><span id="reasonLabel">Reasoning</span></h3>
       <span id="planCount"></span>
-      <button id="translation" type="button"></button>
      </div>
-     <p id="thought"></p>
-     </div>
-     <div class="act">
-      <div class="panelhead"><h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span data-zh="动作指令">Action</span></h3><span id="actionSource"></span></div>
-      <div id="axes"></div>
-      <div class="grip"><span data-zh="夹爪">Gripper</span><strong id="gripCmd"></strong><code id="command"></code></div>
-     </div>
+     <p id="thought" lang="en" translate="no"></p>
     </div>
+    <div class="act">
+     <div class="panelhead"><h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span data-zh="动作指令">Action</span></h3><span id="actionSource"></span></div>
+     <div id="axes"></div>
+     <div class="grip"><span data-zh="夹爪">Gripper</span><strong id="gripCmd"></strong><code id="command" translate="no"></code></div>
+    </div>
+   </div>
+  </div>
+  <div class="cues">
+   <a id="log" download>JSON<svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
+   <a id="download" download>MP4<svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
+  </div>
  </article>
  <noscript>Enable JavaScript to change episodes. <a href="figures/overview.svg">View results</a></noscript>
 </section>

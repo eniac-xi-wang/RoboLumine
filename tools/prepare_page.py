@@ -69,14 +69,14 @@ def collect():
         assert all(len(t['action']) == 7 and abs(t['action'][6]) <= 1
                    and all(abs(axis) <= 4 for axis in t['action'][:6]) for t in trace)
         for tick in trace:
-            assert tick['think'] == bool(tick.get('plan')) == bool(tick.get('plan_zh'))
+            assert tick['think'] == bool(tick.get('plan'))
             if tick['think']:
                 assert not tick['forced']
                 assert (ROOT/'frames'/f"{name}-{tick['start']}.jpg").read_bytes()[:2] == b'\xff\xd8'
         meta = ('id','steps','task','language','initial','trigger','group','fps','yaw','drop_cm')
         clips.append({k:c[k] for k in meta} | {
             'plans': [t['start'] for t in trace if t['think']],
-            'reasoning': [[t['plan'], t['plan_zh']] for t in trace if t['think']],
+            'reasoning': [t['plan'] for t in trace if t['think']],
             'actions': [t['action'] for t in trace],
             'overrides': [t['start'] for t in trace if t['forced']],
         })

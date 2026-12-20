@@ -58,7 +58,6 @@ let speed = 1;
 let frameRequest = 0;
 const axes=['X','Y','Z','rx','ry','rz','G'];
 const signed=n=>n>0?'+'+n:String(n);
-let original=false;
 let currentPlan=-1, currentTick=-1;
 
 const meters=axes.slice(0,6).map(axis=>{
@@ -130,12 +129,8 @@ drawTrace(clips[example]);
 
 function plotPlan(c,index) {
   currentPlan=index;
-  $('#translation').textContent=original?'切换译文':'查看原文';
-  $('#translation').setAttribute('aria-pressed',String(original));
-  const translated=zh&&!original;
-  $('#planCount').textContent=(index+1)+' / '+c.plans.length+(translated?' · 译文':'');
-  $('#thought').lang=translated?'zh-CN':'en';
-  $('#thought').textContent=c.reasoning[index][translated?1:0];
+  $('#planCount').textContent=(index+1)+' / '+c.plans.length;
+  $('#thought').textContent=c.reasoning[index];
 }
 function plotAction(c,index) {
   currentTick=index;
@@ -147,10 +142,9 @@ function plotAction(c,index) {
     bar.style.left=(50+Math.min(0,a[i]*12.5))+'%';
   });
   $('#gripCmd').textContent=[t('Open','张开'),t('Hold','保持'),t('Close','闭合')][a[6]+1];
-  $('#command').textContent=a.map((n,i)=>n?axes[i]+signed(n):'').filter(Boolean).join(' ')||'0';
+  $('#command').textContent=a.map((n,i)=>n?axes[i]+signed(n):'').join('')||'0';
 }
 function paintInspector(c,step) {
-  if ($('#details').hidden) return;
   const index=Math.min(c.actions.length-1,Math.floor(step/4));
   const plan=c.plans.filter(start=>start<=step).length-1;
   if(plan!==currentPlan) plotPlan(c,plan);
@@ -159,17 +153,6 @@ function paintInspector(c,step) {
     $('#reasonLabel').textContent=c.overrides.includes(index*4)?t('Last plan','上一条规划'):t('Reasoning','模型推理');
   }
 }
-$('#translation').onclick=()=>{
-  original=!original;
-  plotPlan(clip(),currentPlan);
-};
-$('#inspect').onclick=()=>{
-  const panel=$('#details');
-  panel.hidden=!panel.hidden;
-  $('#inspect').setAttribute('aria-expanded',String(!panel.hidden));
-  paintTime();
-};
-
 function paintTime(){
   const c=clip();
   const duration=Number.isFinite(video.duration)?video.duration:(c.steps+1)/c.fps;
@@ -233,7 +216,6 @@ function showClip(i){
   video.setAttribute('aria-label',t(...info)+t(' · Scene and wrist cameras',' · 主相机与腕部相机'));
   $('#log').href=path+'.json?v=4';
   $('#download').href=path+'.mp4';
-  $('#translation').hidden=!zh;
   currentPlan=currentTick=-1;
   $('#seek').setAttribute('aria-label',t('Seek episode','拖动播放进度'));
   $$('#choices button').forEach((button,j)=>{
@@ -294,7 +276,7 @@ clips.forEach((c,i)=>{
   $('#choices').append(btn);
 });
 $$('[data-rate]').forEach(el=>el.firstChild.textContent=rate(stats[el.dataset.rate][0]));
-$('#lang').onclick=()=>{zh=!zh;original=false;language()};
+$('#lang').onclick=()=>{zh=!zh;language()};
 $$('#tabs button').forEach(el=>el.onclick=()=>showPlot(el.dataset.key));
 $('#related').onclick=()=>{
   showClip(clips.findIndex(c=>c.id===plots[plot].clip));
@@ -319,6 +301,7 @@ $('#full').onclick=()=>{
 };
 $('#full').hidden=!(document.fullscreenEnabled || document.webkitFullscreenEnabled || video.webkitEnterFullscreen);
 $('#seek').oninput=e=>seek(Number(e.target.value)*clip().fps);
+video.addEventListener('timeupdate',paintTime);
 video.addEventListener('loadeddata',()=>video.removeAttribute('poster'));
 ['play','pause','ended','loadedmetadata','seeked'].forEach(ev=>video.addEventListener(ev,paintState));
 language();
