@@ -71,10 +71,10 @@ def figure(stats,title,subtitle,items):
     parts=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {h}" width="900" height="{h}" role="img">',
            f'<title>{title}</title><desc>{subtitle}</desc>',
            '<rect width="100%" height="100%" fill="#fff"/>',
-           '<g font-family="Arial,sans-serif" fill="#172943">',
+           '<g font-family="Arial,sans-serif" fill="#17191c">',
            f'<text x="32" y="46" font-weight="700" font-size="26">{title}</text>',
            f'<text x="32" y="76" font-size="15">{subtitle}</text>']
-    colors=['#214ed6','#8e9eb7']
+    colors=['#ef501b','#899098']
     for j,n in enumerate(('RoboLumine','OpenVLA')):
         x=567+154*j
         parts.append(f'<rect x="{x}" y="33" fill="{colors[j]}" width="14" height="14"/><text x="{x+22}" y="46" font-size="16">{n}</text>')
@@ -84,11 +84,11 @@ def figure(stats,title,subtitle,items):
         for j,(a,n) in enumerate(stats[key]):
             width=460*a/n
             top=y+j*25
-            parts.append(f'<rect x="217" y="{top}" width="460" height="17" rx="3" fill="#f0f3f8"/>')
+            parts.append(f'<rect x="217" y="{top}" width="460" height="17" rx="3" fill="#efefed"/>')
             parts.append(f'<rect x="217" y="{top}" width="{width:.2f}" height="17" rx="3" fill="{colors[j]}"/>')
             parts.append(f'<text x="770" y="{top+14}" text-anchor="end" font-size="17" font-weight="600">{a/n:.2%}</text>')
-            parts.append(f'<text x="876" y="{top+14}" text-anchor="end" font-size="14" fill="#53637b">{a}/{n}</text>')
-    parts.append(f'<text x="32" y="{h-25}" font-size="14" fill="#53637b">LIBERO simulation  /  Task success  /  0–100%  /  One seed  /  Counts at right</text></g></svg>')
+            parts.append(f'<text x="876" y="{top+14}" text-anchor="end" font-size="14" fill="#505259">{a}/{n}</text>')
+    parts.append(f'<text x="32" y="{h-25}" font-size="14" fill="#505259">LIBERO simulation  /  Task success  /  0–100%  /  One seed  /  Counts at right</text></g></svg>')
     return '\n'.join(parts)+'\n'
 
 

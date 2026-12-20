@@ -1,45 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 483" width="900" height="483" role="img">
 <title>Original camera pose</title><desc>Ten tasks per suite, with 50 initial states per task.</desc>
 <rect width="100%" height="100%" fill="#fff"/>
-<g font-family="Arial,sans-serif" fill="#172943">
+<g font-family="Arial,sans-serif" fill="#17191c">
 <text x="32" y="46" font-weight="700" font-size="26">Original camera pose</text>
 <text x="32" y="76" font-size="15">Ten tasks per suite, with 50 initial states per task.</text>
-<rect x="567" y="33" fill="#214ed6" width="14" height="14"/><text x="589" y="46" font-size="16">RoboLumine</text>
-<rect x="721" y="33" fill="#8e9eb7" width="14" height="14"/><text x="743" y="46" font-size="16">OpenVLA</text>
+<rect x="567" y="33" fill="#ef501b" width="14" height="14"/><text x="589" y="46" font-size="16">RoboLumine</text>
+<rect x="721" y="33" fill="#899098" width="14" height="14"/><text x="743" y="46" font-size="16">OpenVLA</text>
 <text x="32" y="136" font-weight="600" font-size="17">Spatial</text>
-<rect x="217" y="107" width="460" height="17" rx="3" fill="#f0f3f8"/>
-<rect x="217" y="107" width="304.52" height="17" rx="3" fill="#214ed6"/>
+<rect x="217" y="107" width="460" height="17" rx="3" fill="#efefed"/>
+<rect x="217" y="107" width="304.52" height="17" rx="3" fill="#ef501b"/>
 <text x="770" y="121" text-anchor="end" font-size="17" font-weight="600">66.20%</text>
-<text x="876" y="121" text-anchor="end" font-size="14" fill="#53637b">331/500</text>
-<rect x="217" y="132" width="460" height="17" rx="3" fill="#f0f3f8"/>
-<rect x="217" y="132" width="389.16" height="17" rx="3" fill="#8e9eb7"/>
+<text x="876" y="121" text-anchor="end" font-size="14" fill="#505259">331/500</text>
+<rect x="217" y="132" width="460" height="17" rx="3" fill="#efefed"/>
+<rect x="217" y="132" width="389.16" height="17" rx="3" fill="#899098"/>
 <text x="770" y="146" text-anchor="end" font-size="17" font-weight="600">84.60%</text>
-<text x="876" y="146" text-anchor="end" font-size="14" fill="#53637b">423/500</text>
+<text x="876" y="146" text-anchor="end" font-size="14" fill="#505259">423/500</text>
 <text x="32" y="218" font-weight="600" font-size="17">Object</text>
-<rect x="217" y="189" width="460" height="17" rx="3" fill="#f0f3f8"/>
-<rect x="217" y="189" width="380.88" height="17" rx="3" fill="#214ed6"/>
+<rect x="217" y="189" width="460" height="17" rx="3" fill="#efefed"/>
+<rect x="217" y="189" width="380.88" height="17" rx="3" fill="#ef501b"/>
 <text x="770" y="203" text-anchor="end" font-size="17" font-weight="600">82.80%</text>
-<text x="876" y="203" text-anchor="end" font-size="14" fill="#53637b">414/500</text>
-<rect x="217" y="214" width="460" height="17" rx="3" fill="#f0f3f8"/>
-<rect x="217" y="214" width="302.68" height="17" rx="3" fill="#8e9eb7"/>
+<text x="876" y="203" text-anchor="end" font-size="14" fill="#505259">414/500</text>
+<rect x="217" y="214" width="460" height="17" rx="3" fill="#efefed"/>
+<rect x="217" y="214" width="302.68" height="17" rx="3" fill="#899098"/>
 <text x="770" y="228" text-anchor="end" font-size="17" font-weight="600">65.80%</text>
-<text x="876" y="228" text-anchor="end" font-size="14" fill="#53637b">329/500</text>
+<text x="876" y="228" text-anchor="end" font-size="14" fill="#505259">329/500</text>
 <text x="32" y="300" font-weight="600" font-size="17">Goal</text>
-<rect x="217" y="271" width="460" height="17" rx="3" fill="#f0f3f8"/>
-<rect x="217" y="271" width="324.76" height="17" rx="3" fill="#214ed6"/>
+<rect x="217" y="271" width="460" height="17" rx="3" fill="#efefed"/>
+<rect x="217" y="271" width="324.76" height="17" rx="3" fill="#ef501b"/>
 <text x="770" y="285" text-anchor="end" font-size="17" font-weight="600">70.60%</text>
-<text x="876" y="285" text-anchor="end" font-size="14" fill="#53637b">353/500</text>
-<rect x="217" y="296" width="460" height="17" rx="3" fill="#f0f3f8"/>
-<rect x="217" y="296" width="345.00" height="17" rx="3" fill="#8e9eb7"/>
+<text x="876" y="285" text-anchor="end" font-size="14" fill="#505259">353/500</text>
+<rect x="217" y="296" width="460" height="17" rx="3" fill="#efefed"/>
+<rect x="217" y="296" width="345.00" height="17" rx="3" fill="#899098"/>
 <text x="770" y="310" text-anchor="end" font-size="17" font-weight="600">75.00%</text>
-<text x="876" y="310" text-anchor="end" font-size="14" fill="#53637b">375/500</text>
+<text x="876" y="310" text-anchor="end" font-size="14" fill="#505259">375/500</text>
 <text x="32" y="382" font-weight="600" font-size="17">All suites</text>
-<rect x="217" y="353" width="460" height="17" rx="3" fill="#f0f3f8"/>
-<rect x="217" y="353" width="336.72" height="17" rx="3" fill="#214ed6"/>
+<rect x="217" y="353" width="460" height="17" rx="3" fill="#efefed"/>
+<rect x="217" y="353" width="336.72" height="17" rx="3" fill="#ef501b"/>
 <text x="770" y="367" text-anchor="end" font-size="17" font-weight="600">73.20%</text>
-<text x="876" y="367" text-anchor="end" font-size="14" fill="#53637b">1098/1500</text>
-<rect x="217" y="378" width="460" height="17" rx="3" fill="#f0f3f8"/>
-<rect x="217" y="378" width="345.61" height="17" rx="3" fill="#8e9eb7"/>
+<text x="876" y="367" text-anchor="end" font-size="14" fill="#505259">1098/1500</text>
+<rect x="217" y="378" width="460" height="17" rx="3" fill="#efefed"/>
+<rect x="217" y="378" width="345.61" height="17" rx="3" fill="#899098"/>
 <text x="770" y="392" text-anchor="end" font-size="17" font-weight="600">75.13%</text>
-<text x="876" y="392" text-anchor="end" font-size="14" fill="#53637b">1127/1500</text>
-<text x="32" y="458" font-size="14" fill="#53637b">LIBERO simulation  /  Task success  /  0–100%  /  One seed  /  Counts at right</text></g></svg>
+<text x="876" y="392" text-anchor="end" font-size="14" fill="#505259">1127/1500</text>
+<text x="32" y="458" font-size="14" fill="#505259">LIBERO simulation  /  Task success  /  0–100%  /  One seed  /  Counts at right</text></g></svg>
