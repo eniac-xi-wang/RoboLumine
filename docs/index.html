@@ -14,7 +14,7 @@
  <a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="32">RoboLumine</a>
  <nav><a href="#rollouts" data-zh="回放">Replays</a><a href="#method" data-zh="方法">Method</a><a href="#results" data-zh="评测">Results</a></nav>
  <button id="lang" type="button">中文</button>
- <a class="code" data-code href="https://github.com/eniac-xi-wang/RoboLumine"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a>
+ <a class="code" data-code href="https://github.com/eniac-xi-wang/RoboLumine"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><span>GitHub</span></a>
 </header>
 <main class="wrap" id="top">
 <section id="rollouts" class="hero">
@@ -23,8 +23,7 @@
   <h1>Robo<span>Lumine</span></h1>
   <h2 data-zh="从流式游戏智能体到机械臂操作">From Streaming Game Agents to Robotic Manipulation</h2>
   <p data-zh="在连续控制中，哪些时刻需要重新规划？RoboLumine 结合主相机与腕部视角，持续输出动作，只在关键节点生成自然语言计划。">When should a robot pause to plan? RoboLumine tracks two camera views, predicts actions at each control tick and generates a short plan at selected moments.</p>
-  <div class="by"><a href="https://eniac-xi-wang.github.io/" data-zh="王启年">Qinian Wang</a><span data-zh="上海交通大学">Shanghai Jiao Tong University</span></div>
-  <div class="actions"><a class="cta" href="#results"><span data-zh="查看评测">Explore results</span> ↓</a><a class="more" href="#method"><span data-zh="模型设计">How it works</span> ↘</a></div>
+  <div class="actions"><a class="cta" href="#results"><span data-zh="查看评测">Explore results</span></a><a class="more" href="#method"><span data-zh="模型设计">How it works</span></a></div>
  </div>
  <article id="demo">
   <div class="metarow"><span class="tag" id="ordinal"></span><span class="pass" data-zh="仿真成功">Success · Simulation</span></div>
@@ -37,7 +36,7 @@
   <div id="choices" role="group" aria-label="Episodes"></div>
   <div id="trace"><div class="tracehead"><span data-zh="决策时间轴">Decision timeline</span><span class="key"><i></i><span data-zh="规划">Plan</span><b></b><span data-zh="干预">Intervention</span></span></div>
    <div id="track"><div id="marks"></div><div id="playhead"></div><input aria-label="Seek episode" id="seek" type="range" min="0" value="0" step="1"></div>
-   <div class="metarow"><span id="case"></span><div><a id="log" download>JSON ↓</a><a id="download" download>MP4 ↓</a></div></div>
+   <div class="metarow"><span id="case"></span><div><a id="log" download>JSON</a><a id="download" download>MP4</a></div></div>
   </div>
  </article>
 </section>
@@ -63,17 +62,13 @@
  <p class="intro" data-zh="30 项任务，5,500 组配对仿真。相机偏转 30° 后，RoboLumine 和 OpenVLA 的成功率分别为 70.8% 和 4.1%。物体掉落后，两者分别完成 84.3% 和 54.7% 的任务。在原始视角和单独放大动作幅度的实验中，OpenVLA 总体表现更好。">Thirty tasks, 5,500 paired trials. With 30° camera shifts, RoboLumine completed 70.8% of tasks versus 4.1% for OpenVLA. After a drop, the rates were 84.3% and 54.7%. OpenVLA led overall with the original view and under action gain alone.</p>
  <div id="tabs" role="group" aria-label="Chart"><button data-key="overview" data-zh="视角与恢复">View &amp; recovery</button><button data-key="suites" data-zh="基础任务">Task suites</button><button data-key="stress" data-zh="其他干预">Other tests</button></div>
  <figure>
-  <div class="legend"><span><i></i>RoboLumine</span><span><i></i>OpenVLA</span><a id="svg" download data-zh="下载图表 ↓">Chart SVG ↓</a></div>
+  <div class="legend"><span><i></i>RoboLumine</span><span><i></i>OpenVLA</span><a id="svg" download data-zh="下载图表">Chart SVG</a></div>
   <div id="bars" aria-live="polite"></div>
   <figcaption id="note"></figcaption>
  </figure>
- <details open><summary data-zh="评测口径与局限">Protocol and limitations</summary>
-  <p data-zh="单个训练种子，同一指令、仿真初态与相机位姿。RoboLumine 使用一个双相机联合模型，OpenVLA 使用三个官方单相机微调模型，分别匹配三个套件。各系统保留原生预处理与控制频率。差异反映完整系统表现，不能单独归因于某一模块。">One training seed. Each pair shares the task, initial simulator state and camera pose. RoboLumine uses one joint model and two cameras. OpenVLA uses one official single-view checkpoint per suite. Both retain their own preprocessing and control cadence. This comparison cannot isolate the effect of any one component.</p>
-  <p data-zh="原始视角的 1,500 组初态中，142 组与 RoboLumine 训练或验证初态完全匹配。排除这些初态后，两者成功率为 70.84% 和 75.04%。进一步排除相同示范编号后，剩余 772 组分别为 66.84% 和 74.61%。OpenVLA 训练重合情况未知。回放是选取的成功样例，统计涵盖成功和失败。">Of 1,500 original-view pairs, 142 match a RoboLumine training or validation state. Excluding them gives 70.84% versus 75.04%. Also excluding matching demonstration IDs leaves 772 pairs, at 66.84% versus 74.61%. Overlap for OpenVLA is unknown. Replays show selected successes. Charts include failures.</p>
- </details>
- <div class="data"><a download href="data/source.zip" data-zh="源码 ZIP ↓">Source ZIP ↓</a><a download href="data/paired.csv" data-zh="配对记录 CSV ↓">Paired trials CSV ↓</a><a download href="data/results.json" data-zh="完整结果 JSON ↓">Full results JSON ↓</a><a download href="data/eval.json" data-zh="评测配置 ↓">Evaluation settings ↓</a><a download href="data/plan.json" data-zh="训练计划 ↓">Training schedule ↓</a></div>
+ <div class="data"><a download href="data/source.zip" data-zh="源码 ZIP">Source ZIP</a><a download href="data/paired.csv" data-zh="配对记录 CSV">Paired trials CSV</a><a download href="data/results.json" data-zh="完整结果 JSON">Full results JSON</a><a download href="data/eval.json" data-zh="评测配置">Evaluation settings</a><a download href="data/plan.json" data-zh="训练计划">Training schedule</a></div>
 </section>
-<footer><b>RoboLumine</b><div><a href="https://github.com/LumineResearch/Lumine2">Lumine 2 ↗</a><a href="https://github.com/roboterax/Fast-RUA">Fast-RUA ↗</a><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO ↗</a><a href="https://github.com/openvla/openvla">OpenVLA ↗</a></div></footer>
+<footer><b>RoboLumine</b><div><a href="https://github.com/LumineResearch/Lumine2">Lumine 2</a><a href="https://github.com/roboterax/Fast-RUA">Fast-RUA</a><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO</a><a href="https://github.com/openvla/openvla">OpenVLA</a></div></footer>
 </main>
 </body>
 </html>
