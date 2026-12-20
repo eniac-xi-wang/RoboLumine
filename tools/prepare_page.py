@@ -61,8 +61,29 @@ def collect():
         assert all(len(t['cmd'])==7 and t['end']-t['start'] in range(1,5) for t in c['trace'])
         assert (ROOT/'media'/(name+'.mp4')).read_bytes()[4:8]==b'ftyp'
         assert (ROOT/'media'/(name+'.jpg')).is_file()
-        clips.append({k:c[k] for k in ('id','steps','task','language','initial','trigger','group','fps','yaw','drop_cm')} |
-                     {'plans':[t['start'] for t in c['trace'] if t['think']]})
+        # Keyframes and translations attach to actual planning ticks. Chapter
+        # names are navigation labels, kept separate from the model's words.
+        trace = c['trace']
+        starts = [t['start'] for t in trace]
+        assert starts == list(range(0, c['steps'], 4))
+        assert trace[0]['think']
+        assert all(len(t['action']) == 7 and abs(t['action'][6]) <= 1
+                   and all(abs(axis) <= 4 for axis in t['action'][:6]) for t in trace)
+        chapters = [row[0] for row in c['chapters']]
+        assert chapters[0] == 0 and sorted(set(chapters)) == chapters
+        assert set(chapters) <= set(starts)
+        for tick in trace:
+            assert tick['think'] == bool(tick.get('plan')) == bool(tick.get('plan_zh'))
+            if tick['think']:
+                assert not tick['forced']
+                assert (ROOT/'frames'/f"{name}-{tick['start']}.jpg").read_bytes()[:2] == b'\xff\xd8'
+        meta = ('id','steps','task','language','initial','trigger','group','fps','yaw','drop_cm','chapters')
+        clips.append({k:c[k] for k in meta} | {
+            'plans': [t['start'] for t in trace if t['think']],
+            'reasoning': [[t['plan'], t['plan_zh']] for t in trace if t['think']],
+            'actions': [t['action'] for t in trace],
+            'overrides': [t['start'] for t in trace if t['forced']],
+        })
     return stats,clips
 
 
@@ -98,7 +119,7 @@ def main():
     opt=p.parse_args()
     stats,clips=collect()
     payload={'stats':stats,'clips':clips}
-    files={'results.js':'window.EXPERIMENT = '+json.dumps(payload,indent=2)+';\n'}
+    files={'results.js':'window.EXPERIMENT = '+json.dumps(payload,ensure_ascii=False,indent=2)+';\n'}
     figures={
         'overview':('Camera shift and recovery','Recovery counts only objects that fell at least 4 cm.',
                     [('native','Original view'),('yaw_m30','Yaw −30°'),('yaw_p30','Yaw +30°'),('yaw','Both yaw angles'),('drop','After a drop')]),
@@ -115,7 +136,8 @@ def main():
         else:
             dest.parent.mkdir(parents=True,exist_ok=True)
             dest.write_text(data,encoding='utf-8')
-    print('5,500 pairs, 6 action traces, 3 figures verified.')
+    print(len(clips), 'replays,', sum(len(c['plans']) for c in clips), 'plans,',
+          sum(len(c['actions']) for c in clips), 'control ticks, 5,500 pairs and 3 figures verified.')
 
 
 if __name__=='__main__':

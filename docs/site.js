@@ -65,22 +65,124 @@ const plots = {
 };
 const rate = ([ok, n], places=1) => (100*ok/n).toFixed(places);
 const clip = () => clips[active];
-const simStep = () => Math.min(clip().steps, Math.round(video.currentTime*clip().fps));
+const simStep = () => Math.min(clip().steps, Math.floor(video.currentTime*clip().fps+0.0001));
 let speed = 1;
 let frameRequest = 0;
+const axes=['X','Y','Z','rx','ry','rz','G'];
+const signed=n=>n>0?'+'+n:String(n);
+let original=false;
+let currentPlan=-1, currentTick=-1;
+let chapters=[], keyframes=[];
+const meters=axes.slice(0,6).map(axis=>{
+  const el=document.createElement('div');
+  el.innerHTML='<span>'+axis+'</span><div><b></b></div><strong></strong>';
+  $('#axes').append(el);
+  return {bar:el.querySelector('b'),value:el.querySelector('strong')};
+});
+function inspectAt(start) {
+  video.pause();
+  seek(start);
+}
+function buildInspector(c) {
+  currentPlan=currentTick=-1;
+  $('#memory').setAttribute('aria-label',t('Inspect a planning frame','查看规划关键帧'));
+  $('#chapters').setAttribute('aria-label',t('Jump to execution stage','跳转至执行阶段'));
+  keyframes=c.plans.map((start,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    const stamp=(start/c.fps).toFixed(1)+' s';
+    const img=document.createElement('img');
+    img.alt='';
+    img.src='frames/'+c.id+'-'+start+'.jpg';
+    button.append(img,document.createTextNode(stamp));
+    button.title=t('Inspect plan ','查看规划 ')+(i+1)+' · '+stamp;
+    button.setAttribute('aria-label',button.title);
+    button.onclick=()=>inspectAt(start);
+    return button;
+  });
+  $('#memory').replaceChildren(...keyframes);
+  chapters=c.chapters.map(([start,en,cn],i)=>{
+    const end=c.chapters[i+1]?.[0]??c.steps;
+    const button=document.createElement('button');
+    button.type='button';
+    button.append(document.createElement('i'),document.createTextNode(t(en,cn)));
+    button.style.flexGrow=end-start;
+    button.title=t(en,cn)+' · '+(start/c.fps).toFixed(1)+' s';
+    button.onclick=()=>seek(start,true);
+    return {button,start,end};
+  });
+  $('#chapters').replaceChildren(...chapters.map(x=>x.button));
+  $('#translation').hidden=!zh;
+}
+
+function plotPlan(c,index) {
+  currentPlan=index;
+  $('#translation').textContent=original?'切换译文':'查看原文';
+  $('#translation').setAttribute('aria-pressed',String(original));
+  const translated=zh&&!original;
+  $('#planCount').textContent=(index+1)+' / '+c.plans.length+(translated?' · 译文':'');
+  $('#thought').lang=translated?'zh-CN':'en';
+  $('#thought').textContent=c.reasoning[index][translated?1:0];
+  keyframes.forEach((btn,i)=>{
+    btn.setAttribute('aria-pressed',String(i===index));
+    btn.classList.toggle('pending',i>index);
+  });
+}
+function plotAction(c,index,done) {
+  currentTick=done?c.actions.length:index;
+  const a=c.actions[index], overridden=c.overrides.includes(index*4);
+  $('#actionSource').textContent=done?t('Last command','末条指令'):
+    overridden?t('External override','外部干预'):t('Policy · 5 Hz','模型输出 · 5 Hz');
+  meters.forEach(({bar,value},i)=>{
+    value.textContent=signed(a[i]);
+    bar.style.width=(Math.abs(a[i])*12.5)+'%';
+    bar.style.left=(50+Math.min(0,a[i]*12.5))+'%';
+  });
+  $('#gripCmd').textContent=[t('Open','张开'),t('Hold','保持'),t('Close','闭合')][a[6]+1];
+  $('#command').textContent=a.map((n,i)=>n?axes[i]+signed(n):'').filter(Boolean).join(' ')||'0';
+}
+function paintInspector(c,step) {
+  const done=step>=c.steps;
+  const index=Math.min(c.actions.length-1,Math.floor(step/4));
+  const plan=c.plans.filter(start=>start<=step).length-1;
+  if (plan!==currentPlan) plotPlan(c,plan);
+  if ((done?c.actions.length:index)!==currentTick) plotAction(c,index,done);
+  const forced=c.overrides.includes(index*4);
+  const planning=c.plans[plan]===index*4;
+  $('#reasonLabel').textContent=forced?t('Last plan','上一条规划'):t('Reasoning','模型推理');
+  const ready=step===0&&video.paused;
+  const state=done?'done':forced?'forced':ready?'ready':planning?'plan':'act';
+  const label={
+    done:t('Success','任务成功'),forced:t('Forced release','强制松手'),
+    ready:t('Ready','待播放'),plan:t('Plan + act','规划与执行'),act:t('Act','执行动作')
+  }[state];
+  $('#execState').dataset.state=state;
+  $('#execState').title=t('Replay position in simulator steps','按仿真步数计算的回放进度');
+  $('#execState').textContent=label;
+  $('#stepLabel').textContent=step+' / '+c.steps+t(' steps',' 步');
+  $('#percent').textContent=(done?100:Math.floor(100*step/c.steps))+'%';
+  for (const {button,start,end} of chapters) {
+    button.style.setProperty('--played',Math.min(100,Math.max(0,100*(step-start)/(end-start)))+'%');
+    button.setAttribute('aria-current',step>=start&&step<end?'step':'false');
+    button.classList.toggle('complete',step>=end);
+  }
+  const signal=$('#signal');
+  signal.hidden=!(forced||done);
+  signal.classList.toggle('success',done);
+  if (!signal.hidden) signal.textContent=label;
+}
+$('#translation').onclick=()=>{
+  original=!original;
+  plotPlan(clip(),currentPlan);
+};
+
 function paintTime() {
   const c=clip(), step=simStep();
   $('#duration').textContent=(step/c.fps).toFixed(2)+' / '+(c.steps/c.fps).toFixed(2);
   $('#track').style.setProperty('--time', 100*step/c.steps+'%');
   $('#seek').value=step;
   $('#seek').setAttribute('aria-valuetext', (step/c.fps).toFixed(2)+t(' seconds',' 秒'));
-  const forced=c.trigger!==null && step>=c.trigger && step<c.trigger+c.fps;
-  const planning=c.plans.some(k=>step>=k && step<k+4);
-  const signal=$('#signal');
-  signal.hidden=!(planning||forced) || video.ended || !step;
-  const desc=forced?t('Forced release','强制松手'):t('Plan','规划');
-  if(signal.textContent!==desc) signal.textContent=desc;
-  signal.classList.toggle('planning',!forced);
+  paintInspector(c,step);
 }
 let lastStep=-1;
 function tick(){
@@ -119,7 +221,10 @@ function seek(step,resume=false){
     paintTime();
   };
   if (video.readyState>0) set();
-  else video.addEventListener('loadedmetadata',set,{once:true});
+  else {
+    video.addEventListener('loadedmetadata',set,{once:true});
+    if (video.networkState===video.NETWORK_IDLE) video.preload='auto';
+  }
   if (resume) play();
 }
 function showClip(i){
@@ -128,7 +233,7 @@ function showClip(i){
   const c=clip(), info=clipInfo[c.id], path='media/'+c.id;
   if(change) {
     video.pause();
-    video.poster=path+'.jpg';
+    video.poster='frames/'+c.id+'-0.jpg';
     video.src=path+'.mp4';
     video.load();
   }
@@ -136,9 +241,10 @@ function showClip(i){
   $('#ordinal').textContent='0'+(i+1)+' / '+c.task.split('_')[1].toUpperCase();
   $('#clipTitle').textContent=info[zh?3:2];
   $('#clipText').textContent=info[zh?5:4];
-  $('#log').href=path+'.json';
+  $('#log').href=path+'.json?v=3';
   $('#download').href=path+'.mp4';
   $('#jump').hidden=c.trigger===null;
+  buildInspector(c);
   $('#seek').max=c.steps;
   $('#seek').setAttribute('aria-label',t('Seek episode','跳转回放位置'));
   const mark=(s,tag)=>'<'+tag+' style="left:'+100*s/c.steps+'%"></'+tag+'>';
@@ -194,7 +300,7 @@ clips.forEach((c,i)=>{
   $('#choices').append(btn);
 });
 $$('[data-rate]').forEach(el=>el.firstChild.textContent=rate(stats[el.dataset.rate][0]));
-$('#lang').onclick=()=>{zh=!zh;language()};
+$('#lang').onclick=()=>{zh=!zh;original=false;language()};
 $$('#tabs button').forEach(el=>el.onclick=()=>showPlot(el.dataset.key));
 $('#related').onclick=()=>{
   showClip(clips.findIndex(c=>c.id===plots[plot].clip));
@@ -220,6 +326,7 @@ $('#full').onclick=()=>{
 };
 $('#full').hidden=!(document.fullscreenEnabled || document.webkitFullscreenEnabled || video.webkitEnterFullscreen);
 $('#seek').oninput=e=>seek(+e.target.value);
+video.addEventListener('loadeddata',()=>video.removeAttribute('poster'));
 ['play','pause','ended','loadedmetadata','seeked'].forEach(ev=>video.addEventListener(ev,paintState));
 language();
 video.controls=false;
