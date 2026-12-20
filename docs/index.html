@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#f7f7f4">
 <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <link rel="preload" as="font" type="font/ttf" href="fonts/manrope.ttf" crossorigin>
-<link rel="stylesheet" href="site.css?v=3">
-<script src="results.js?v=3" defer></script>
-<script src="site.js?v=3" defer></script>
+<link rel="stylesheet" href="site.css?v=4">
+<script src="results.js?v=4" defer></script>
+<script src="site.js?v=4" defer></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -38,31 +38,27 @@
   <div class="label"><i class="slashes"></i>Vision · Language · Action</div>
   <h1>RoboLumine<span>.</span></h1>
   <h2><span data-zh="从 ">From </span><a href="https://www.lumine2-ai.org/#how" target="_blank" rel="noopener noreferrer">Lumine 2</a><span data-zh=" 到机械臂控制"> to robotic manipulation</span></h2>
-  <p data-zh="RoboLumine 沿用游戏智能体的 SASH 双时间尺度记忆与按需推理机制。模型持续读取主相机和腕部相机的画面，每 200 毫秒更新一次机械臂位姿和夹爪指令。">RoboLumine adapts the game agent’s two-timescale SASH memory and on-demand reasoning. The policy reads two camera feeds and updates the arm pose and gripper command every 200 ms.</p>
+  <p data-zh="RoboLumine 把游戏智能体的 SASH 双时间尺度记忆用于机械臂控制。模型从主相机与腕部相机持续接收画面，每秒更新 5 次动作，只在关键时刻生成新计划。">RoboLumine adapts the game agent’s two-timescale SASH memory to a robot arm. The policy reads two camera feeds, updates the arm at 5 Hz and makes a new plan only when needed.</p>
   <div class="actions">
    <a href="#rollouts" id="watch" class="primary"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="观看回放">Watch rollouts</span></a>
    <a href="#results" class="secondary"><span data-zh="实验结果">View results</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
   </div>
  </div>
- <div class="sculpture" aria-hidden="true">
-  <div class="grid"></div>
-  <div class="orbit"></div>
-  <img src="arm.webp" width="1650" height="1320" alt="" fetchpriority="high">
-  <svg class="guide" viewBox="0 0 825 660" fill="none">
-   <g stroke="currentColor" stroke-width="1" opacity=".52">
-    <path d="M164 383 90 309H25M609 162 698 73h78"/>
-    <path d="M52 152h12m-6-6v12m695 212h12m-6-6v12M402 566h12m-6-6v12"/>
-   </g>
-   <g fill="#ff571b"><circle cx="164" cy="383" r="4"/><circle cx="609" cy="162" r="4"/></g>
-   <g stroke="#fc551c" stroke-width="1.4">
-    <path d="M130 487v-9h10m116 0h10v9m0 46v10h-10m-116 0h-10v-10"/>
-    <path id="trajectory" d="M250 512C328 505 340 319 412 365S425 512 505 513" stroke-dasharray="4 6"/>
-    <circle cx="505" cy="513" r="4" fill="#fc551c"/>
-    <circle r="4" fill="#fc551c" class="tracer"><animateMotion dur="4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".42 0 .58 1"><mpath href="#trajectory"/></animateMotion></circle>
-   </g>
-   <g fill="currentColor"><text x="24" y="295">WRIST CAM</text><text x="776" text-anchor="end" y="59">5 Hz CONTROL</text></g>
-  </svg>
- </div>
+ <figure class="policy" id="policy">
+  <div class="policyLabel">
+   <div><b id="numPlans">4</b><span data-zh="次规划">plans</span></div>
+   <a href="#rollouts" id="example"><span data-zh="LIBERO · 偏转 30° 取碗">LIBERO · Bowl at +30°</span><svg class="ic" aria-hidden="true"><use href="#play"/></svg></a>
+  </div>
+  <div class="traceArt">
+   <div id="observations"></div>
+   <svg id="fan" viewBox="0 0 680 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <div class="map"><div id="rows" aria-hidden="true"></div><div id="codes" aria-hidden="true"></div></div>
+  </div>
+  <figcaption class="policyLabel">
+   <div><b id="numCommands">34</b><span data-zh="条控制指令">commands</span></div>
+   <span class="scale"><i></i><span data-zh="负向">Negative</span><i></i><span data-zh="正向">Positive</span></span>
+  </figcaption>
+ </figure>
 </div>
 <div class="wrap metrics">
  <div><span data-zh="原始视角成功率">Original view</span><strong data-rate="native">73.2<small>%</small></strong></div>
@@ -74,62 +70,49 @@
 <section class="wrap" id="rollouts">
  <div class="kicker"><i></i>01 / LIBERO</div>
  <div class="heading">
-  <h2 data-zh="从观察到执行">The policy in motion</h2>
-  <span data-zh="6 段 LIBERO 成功回放 · 26 个规划节点">6 successful LIBERO simulations · 26 planning frames</span>
+  <h2 data-zh="机械臂操作回放">Robot rollouts</h2>
+  <span data-zh="6 段 LIBERO 仿真 · 双视角同步">Six LIBERO simulations · Two synchronized views</span>
  </div>
  <div id="choices" role="group" aria-label="Rollouts"></div>
  <article id="demo">
   <div id="player">
-   <div class="theater">
-    <div class="feed">
     <div class="film">
      <video id="movie" controls playsinline preload="metadata" poster="frames/milk-0.jpg" src="media/milk.mp4" muted aria-label="LIBERO simulation"></video>
      <div class="cams"><span data-zh="主相机">Scene</span><span data-zh="腕部相机">Wrist</span></div>
      <button id="hit" type="button" tabindex="-1" aria-hidden="true"><svg class="ic"><use href="#play"/></svg></button>
-     <div id="signal" hidden></div>
     </div>
     <div id="controls">
      <button id="toggle" type="button"><svg class="ic" aria-hidden="true"><use href="#play"/></svg></button>
      <span id="duration"></span>
-     <div id="track"><div id="marks"></div><input aria-label="Seek" id="seek" type="range" min="0" value="0" step="1"></div>
+     <div id="track"><input aria-label="Seek" id="seek" type="range" min="0" value="0" step="0.01"></div>
      <button type="button" id="speed">1×</button>
      <button type="button" id="full"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></button>
     </div>
-    </div>
-    <div class="inspector">
+  </div>
+  <div class="cues">
+  <button id="inspect" aria-expanded="false" aria-controls="details" type="button">
+   <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
+   <span data-zh="模型输出">Model output</span>
+  </button>
+   <a id="log" download>JSON<svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
+   <a id="download" download>MP4<svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
+  </div>
+    <div class="inspector" id="details" hidden>
+     <div class="planReadout">
      <div class="panelhead">
       <h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4v-4M8 9h8m-8 3h5"/></svg><span id="reasonLabel">Reasoning</span></h3>
       <span id="planCount"></span>
       <button id="translation" type="button"></button>
      </div>
-     <div id="memory" role="group" aria-label="Planning frames"></div>
      <p id="thought"></p>
+     </div>
      <div class="act">
       <div class="panelhead"><h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span data-zh="动作指令">Action</span></h3><span id="actionSource"></span></div>
       <div id="axes"></div>
       <div class="grip"><span data-zh="夹爪">Gripper</span><strong id="gripCmd"></strong><code id="command"></code></div>
      </div>
     </div>
-   </div>
-   <div class="execution">
-    <div class="execHead">
-     <h3 data-zh="执行进度">Execution</h3>
-     <span id="execState"></span>
-     <div class="readout"><span id="stepLabel"></span><strong id="percent"></strong></div>
-    </div>
-    <div id="chapters" role="group" aria-label="Execution stages"></div>
-   </div>
-  </div>
-   <div class="cues">
-    <button id="jump" type="button"><b></b><span data-zh="回看掉落">Replay drop</span></button>
-    <button id="plan" type="button"><i></i><span data-zh="下一个规划点">Next plan</span></button>
-    <a id="log" download>JSON<svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
-    <a id="download" download>MP4<svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
-   </div>
  </article>
- <div class="caption" aria-live="polite">
-  <span id="ordinal"></span><div><h3 id="clipTitle"></h3><p id="clipText"></p></div>
- </div>
  <noscript>Enable JavaScript to change episodes. <a href="figures/overview.svg">View results</a></noscript>
 </section>
 <section id="results">

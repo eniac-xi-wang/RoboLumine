@@ -61,23 +61,19 @@ def collect():
         assert all(len(t['cmd'])==7 and t['end']-t['start'] in range(1,5) for t in c['trace'])
         assert (ROOT/'media'/(name+'.mp4')).read_bytes()[4:8]==b'ftyp'
         assert (ROOT/'media'/(name+'.jpg')).is_file()
-        # Keyframes and translations attach to actual planning ticks. Chapter
-        # names are navigation labels, kept separate from the model's words.
+        # Each planning frame is aligned to one of the recorded control ticks.
         trace = c['trace']
         starts = [t['start'] for t in trace]
         assert starts == list(range(0, c['steps'], 4))
         assert trace[0]['think']
         assert all(len(t['action']) == 7 and abs(t['action'][6]) <= 1
                    and all(abs(axis) <= 4 for axis in t['action'][:6]) for t in trace)
-        chapters = [row[0] for row in c['chapters']]
-        assert chapters[0] == 0 and sorted(set(chapters)) == chapters
-        assert set(chapters) <= set(starts)
         for tick in trace:
             assert tick['think'] == bool(tick.get('plan')) == bool(tick.get('plan_zh'))
             if tick['think']:
                 assert not tick['forced']
                 assert (ROOT/'frames'/f"{name}-{tick['start']}.jpg").read_bytes()[:2] == b'\xff\xd8'
-        meta = ('id','steps','task','language','initial','trigger','group','fps','yaw','drop_cm','chapters')
+        meta = ('id','steps','task','language','initial','trigger','group','fps','yaw','drop_cm')
         clips.append({k:c[k] for k in meta} | {
             'plans': [t['start'] for t in trace if t['think']],
             'reasoning': [[t['plan'], t['plan_zh']] for t in trace if t['think']],

@@ -303,38 +303,6 @@ window.EXPERIMENT = {
       "fps": 20,
       "yaw": 0,
       "drop_cm": 6.096291843868279,
-      "chapters": [
-        [
-          0,
-          "Align",
-          "对准"
-        ],
-        [
-          28,
-          "Grasp",
-          "抓取"
-        ],
-        [
-          68,
-          "Release",
-          "干预"
-        ],
-        [
-          88,
-          "Regrasp",
-          "重抓"
-        ],
-        [
-          148,
-          "Carry",
-          "搬运"
-        ],
-        [
-          204,
-          "Lower",
-          "放下"
-        ]
-      ],
       "plans": [
         0,
         28,
@@ -880,33 +848,6 @@ window.EXPERIMENT = {
       "fps": 20,
       "yaw": 30,
       "drop_cm": null,
-      "chapters": [
-        [
-          0,
-          "Align",
-          "对准"
-        ],
-        [
-          28,
-          "Grasp",
-          "抓取"
-        ],
-        [
-          60,
-          "Lift",
-          "提起"
-        ],
-        [
-          76,
-          "Carry",
-          "搬运"
-        ],
-        [
-          108,
-          "Lower",
-          "放下"
-        ]
-      ],
       "plans": [
         0,
         28,
@@ -1252,28 +1193,6 @@ window.EXPERIMENT = {
       "fps": 20,
       "yaw": 0,
       "drop_cm": null,
-      "chapters": [
-        [
-          0,
-          "Approach",
-          "靠近"
-        ],
-        [
-          52,
-          "Align",
-          "对准"
-        ],
-        [
-          80,
-          "Grip",
-          "握紧"
-        ],
-        [
-          104,
-          "Pull",
-          "拉开"
-        ]
-      ],
       "plans": [
         0,
         52,
@@ -1624,33 +1543,6 @@ window.EXPERIMENT = {
       "fps": 20,
       "yaw": 0,
       "drop_cm": null,
-      "chapters": [
-        [
-          0,
-          "Align",
-          "对准"
-        ],
-        [
-          12,
-          "Grasp",
-          "抓取"
-        ],
-        [
-          40,
-          "Lift",
-          "提起"
-        ],
-        [
-          72,
-          "Carry",
-          "搬运"
-        ],
-        [
-          128,
-          "Lower",
-          "放下"
-        ]
-      ],
       "plans": [
         0,
         12,
@@ -2023,28 +1915,6 @@ window.EXPERIMENT = {
       "fps": 20,
       "yaw": 0,
       "drop_cm": null,
-      "chapters": [
-        [
-          0,
-          "Align",
-          "对准"
-        ],
-        [
-          36,
-          "Lower",
-          "下降"
-        ],
-        [
-          60,
-          "Grip",
-          "握紧"
-        ],
-        [
-          72,
-          "Turn",
-          "旋转"
-        ]
-      ],
       "plans": [
         0,
         36,
@@ -2300,33 +2170,6 @@ window.EXPERIMENT = {
       "fps": 20,
       "yaw": 0,
       "drop_cm": null,
-      "chapters": [
-        [
-          0,
-          "Align",
-          "对准"
-        ],
-        [
-          28,
-          "Grasp",
-          "抓取"
-        ],
-        [
-          60,
-          "Lift",
-          "提起"
-        ],
-        [
-          84,
-          "Carry",
-          "搬运"
-        ],
-        [
-          140,
-          "Lower",
-          "放下"
-        ]
-      ],
       "plans": [
         0,
         28,
